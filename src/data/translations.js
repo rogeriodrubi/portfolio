@@ -73,7 +73,7 @@ export const translations = {
     portfolio: {
       personal: {
         title: "Desenvolvedor Web | AI-Augmented Developer",
-        bio: "Graduando em Engenharia da Computação com foco em Desenvolvimento Web. Sólido domínio em HTML, CSS e JavaScript, com especialização no ecossistema React. Experiência na automação de análise de pesquisas com n8n, reduzindo em 40% o tempo de geração de relatórios institucionais. Atua com o Cursor na escrita de código, integrado à infraestrutura do Supabase e deploy automatizado via Vercel.",
+        bio: "Graduando em Engenharia da Computação com foco em Desenvolvimento Web. Desenvolvo aplicações utilizando HTML, CSS, JavaScript e React, aplicando boas práticas de engenharia de software e desenvolvimento assistido por IA. Possuo experiência na automação da análise de pesquisas com n8n, reduzindo em 40% o tempo de geração de relatórios institucionais. Também atuo com Supabase e Vercel no desenvolvimento e deploy de aplicações web.",
       },
       experience: [
         {
@@ -205,7 +205,7 @@ export const translations = {
     portfolio: {
       personal: {
         title: "Web Developer | AI-Augmented Developer",
-        bio: "Computer Engineering student focused on Web Development. Solid command of HTML, CSS, and JavaScript, with specialization in the React ecosystem. Experienced in research analysis automation using n8n, reducing institutional report generation time by 40%. Leverages Cursor for code optimization, integrated with Supabase infrastructure and automated deployment via Vercel.",
+        bio: "Computer Engineering undergraduate focused on Web Development. Develop web applications using HTML, CSS, JavaScript, and React, applying software engineering best practices and AI-assisted development workflows. Experienced in automating survey analysis with n8n, reducing the time required to generate institutional reports by 40%. Also work with Supabase and Vercel for web application development and deployment.",
       },
       experience: [
         {
