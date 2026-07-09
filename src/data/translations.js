@@ -73,7 +73,7 @@ export const translations = {
     portfolio: {
       personal: {
         title: "Desenvolvedor Web | AI-Augmented Developer",
-        bio: "Graduando em Engenharia da Computação focado em Desenvolvimento Web. Experiência com IA e agentes de automação como ferramentas auxiliares para otimizar o fluxo de codificação e garantir a qualidade técnica das entregas. Com domínio em HTML, CSS e JavaScript, estou me aperfeiçoando no ecossistema React, buscando aplicar o conceito de AI-Augmented Development para construir interfaces modernas e funcionais.",
+        bio: "Graduando em Engenharia da Computação com foco em Desenvolvimento Web. Sólido domínio em HTML, CSS e JavaScript, com especialização no ecossistema React. Experiência na automação de análise de pesquisas com n8n, reduzindo em 40% o tempo de geração de relatórios institucionais. Atua com o Cursor na escrita de código, integrado à infraestrutura do Supabase e deploy automatizado via Vercel.",
       },
       experience: [
         {
@@ -205,7 +205,7 @@ export const translations = {
     portfolio: {
       personal: {
         title: "Web Developer | AI-Augmented Developer",
-        bio: "Computer Engineering student focused on Web Development. Experience with AI and automation agents as auxiliary tools to optimize coding workflows and ensure technical quality of deliveries. With expertise in HTML, CSS and JavaScript, I'm improving my skills in the React ecosystem, seeking to apply the concept of AI-Augmented Development to build modern and functional interfaces.",
+        bio: "Computer Engineering student focused on Web Development. Solid command of HTML, CSS, and JavaScript, with specialization in the React ecosystem. Experienced in research analysis automation using n8n, reducing institutional report generation time by 40%. Leverages Cursor for code optimization, integrated with Supabase infrastructure and automated deployment via Vercel.",
       },
       experience: [
         {

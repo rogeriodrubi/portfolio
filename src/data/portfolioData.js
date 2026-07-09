@@ -3,7 +3,7 @@ export const portfolioData = {
   personal: {
     name: "Rogerio von Czekus Drubi",
     title: "Desenvolvedor Web | AI-Augmented Developer",
-    bio: "Desenvolvedor Web | Graduando em Engenharia da Computação (UNIVASF), proficiente em JavaScript (ES6+), focado no ecossistema React. Experiência na implementação de sistemas web modernos utilizando IA-Augmented/Spec Driven Development, transformando requisitos em especificações técnicas precisas e priorizando a criação de sistemas previsíveis, modulares e de fácil manutenção.",
+    bio: "Desenvolvedor Web | Graduando em Engenharia da Computação (UNIVASF), proficiente em JavaScript (ES6+), focado no ecossistema React. Experiência na implementação de sistemas web modernos utilizando SQL e integração de APIs, bem como boas práticas de IA-Augmented/Spec Driven Development, transformando requisitos em especificações técnicas precisas e priorizando a criação de sistemas previsíveis, modulares e de fácil manutenção.",
     photo: "/images/profile.jpg",
     email: "rogerioczekus@gmail.com",
     phone: "+55 (74) 98855-6918",
