@@ -15,6 +15,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  scroll-margin-top: 90px;
 }
 
 @media (max-width: 768px) {
