@@ -69,7 +69,6 @@ const Hero = () => {
             damping: 30,
           }}
         />
-        <div className="hero-grid"></div>
       </div>
 
       <motion.div
