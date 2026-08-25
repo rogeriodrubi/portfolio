@@ -184,7 +184,7 @@
   justify-content: center;
   gap: var(--spacing-sm);
   padding: 1rem 2rem;
-  background: var(--gradient-secondary);
+  background: var(--gradient-primary);
   border: none;
   border-radius: var(--radius-md);
   color: white;

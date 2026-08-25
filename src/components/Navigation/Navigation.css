@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md);
 }
 
 .nav-logo {
@@ -59,45 +59,38 @@
 .nav-menu {
   display: flex;
   list-style: none;
-  gap: var(--spacing-md);
+  /* Cada item agora tem contorno próprio, então o espaçamento largo de antes
+     não é mais necessário para separá-los. */
+  gap: 0.5rem;
   align-items: center;
   flex-shrink: 0;
 }
 
-.nav-menu li a {
-  color: var(--text-primary);
-  text-decoration: none;
+/* O contorno e o brilho do link vêm do canvas do SpecularButton; aqui ficam
+   só a métrica do item e o realce da seção ativa. */
+.nav-menu .nav-link {
+  --nav-link-pad-y: 0.75rem;
+  --nav-link-pad-x: 1.75rem;
+
+  /* A Segoe UI (e o resto do stack) tem ascendente bem maior que o descendente,
+     então centralizar a caixa de linha deixa o texto ~1px abaixo do centro
+     óptico. Tira-se 1px de cima e devolve embaixo: a altura total não muda. */
+  padding:
+    calc(var(--nav-link-pad-y) - 1px)
+    var(--nav-link-pad-x)
+    calc(var(--nav-link-pad-y) + 1px);
+  font-size: 1rem;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-normal);
-  position: relative;
   white-space: nowrap;
+  border-radius: var(--sb-radius);
+  box-shadow: none;
+  transition:
+    background var(--transition-normal),
+    transform 0.15s ease;
 }
 
-.nav-menu li a::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: var(--gradient-primary);
-  transition: width var(--transition-normal);
-}
-
-.nav-menu li a:hover::after,
-.nav-menu li a.active::after {
-  width: 80%;
-}
-
-.nav-menu li a:hover {
-  background: rgba(102, 126, 234, 0.1);
-}
-
-.nav-menu li a.active {
-  background: rgba(102, 126, 234, 0.15);
+.nav-menu .nav-link.active {
+  font-weight: 600;
 }
 
 .nav-controls {
@@ -123,7 +116,9 @@
 }
 
 /* Mobile Styles */
-@media (max-width: 1120px) {
+/* Os itens ficaram ~20% maiores, então a linha única deixa de caber antes:
+   o menu recolhe em 1200px, não mais em 1120px. */
+@media (max-width: 1200px) {
   .nav-container {
     gap: var(--spacing-xs);
   }
@@ -153,13 +148,14 @@
 
   .nav-menu li {
     width: 100%;
-    padding: var(--spacing-sm) 0;
+    padding: var(--spacing-xs) var(--spacing-md);
   }
 
-  .nav-menu li a {
-    display: block;
+  /* Só as medidas mudam; a compensação de 1px do padding vem da regra base. */
+  .nav-menu .nav-link {
+    --nav-link-pad-y: var(--spacing-sm);
+    --nav-link-pad-x: var(--spacing-md);
     width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
   }
 
   .nav-controls {

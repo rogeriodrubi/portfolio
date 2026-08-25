@@ -9,7 +9,6 @@ export const translations = {
       contact: "Contato",
     },
     hero: {
-      welcome: "Bem-vindo ao meu portfólio",
       greeting: "Olá, eu sou",
       subtitle: "Desenvolvedor Web",
       description: "Transformo ideias em experiências digitais excepcionais",
@@ -141,7 +140,6 @@ export const translations = {
       contact: "Contact",
     },
     hero: {
-      welcome: "Welcome to my portfolio",
       greeting: "Hello, I am",
       subtitle: "Web Developer",
       description: "I transform ideas into exceptional digital experiences",

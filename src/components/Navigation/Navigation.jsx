@@ -1,13 +1,23 @@
 import { useState, useEffect } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
+import { useTheme } from '../../context/ThemeContext'
 import { translations } from '../../data/translations'
 import ThemeToggle from '../ThemeToggle/ThemeToggle'
 import LanguageToggle from '../LanguageToggle/LanguageToggle'
+import SpecularButton from '../SpecularButton/SpecularButton'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import './Navigation.css'
 
+// O brilho é desenhado em WebGL, então precisa de cores literais (nada de
+// var(--...)): no tema claro o traço escurece para aparecer sobre o branco.
+const SPECULAR_THEME = {
+  dark: { lineColor: '#31ce80', baseColor: '#3d3d3d', intensity: 1.1 },
+  light: { lineColor: '#0f8f57', baseColor: '#c3cad1', intensity: 1.3 },
+}
+
 const Navigation = () => {
   const { language } = useLanguage()
+  const { theme } = useTheme()
   const t = translations[language]
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -62,20 +72,36 @@ const Navigation = () => {
         </div>
 
         <ul className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollToSection(item.id)
-                }}
-                className={activeSection === item.id ? 'active' : ''}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id
+            return (
+              <li key={item.id}>
+                <SpecularButton
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(item.id)
+                  }}
+                  className={`nav-link${isActive ? ' active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  size="sm"
+                  radius={8}
+                  textColor="var(--text-primary)"
+                  tint="#31ce80"
+                  tintOpacity={isActive ? 0.16 : 0}
+                  proximity={170}
+                  shineSize={16}
+                  shineFade={45}
+                  thickness={1.2}
+                  speed={0.5}
+                  autoAnimate={isActive}
+                  {...(SPECULAR_THEME[theme] ?? SPECULAR_THEME.dark)}
+                >
+                  {item.label}
+                </SpecularButton>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="nav-controls">

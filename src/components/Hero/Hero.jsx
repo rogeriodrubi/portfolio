@@ -77,10 +77,6 @@ const Hero = () => {
         initial="hidden"
         animate="visible"
       >
-        <motion.div className="hero-badge" variants={itemVariants}>
-          <span className="badge-text">👋 {t.hero.welcome}</span>
-        </motion.div>
-
         <motion.h1 className="hero-title" variants={itemVariants}>
           <span className="hero-greeting">{t.hero.greeting}</span>
           <span className="hero-name">
