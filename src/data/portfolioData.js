@@ -89,6 +89,24 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: 7,
+      title: "Morada — Catálogo de Lotes com Mapa Aéreo",
+      description:
+        "Catálogo de três conjuntos habitacionais, no ar em produção. Cerca de 60 lotes são polígonos traçados à mão sobre ortofotos de drone: o visitante toca em um e vê preço, área e cômodos. Preço e disponibilidade vêm de uma planilha que o próprio corretor edita, lida no build e revalidada em tempo de execução — a página abre pronta mesmo sem JavaScript. Estático e mobile-first, com orçamento de JS abaixo de 60 KB gzip.",
+      image: "/images/project-morada.jpg",
+      technologies: [
+        "Astro",
+        "TypeScript",
+        "Leaflet",
+        "Cloudflare Workers",
+        "Google Sheets",
+        "Playwright",
+      ],
+      demoUrl: "https://morada.imobiliariacapitale.com",
+      codeUrl: "",
+      featured: true,
+    },
+    {
       id: 1,
       title: "Site da Imobiliaria Capitale",
       description:

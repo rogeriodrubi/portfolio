@@ -92,6 +92,12 @@ export const translations = {
       ],
       projects: [
         {
+          id: 7,
+          title: "Morada — Catálogo de Lotes com Mapa Aéreo",
+          description:
+            "Catálogo de três conjuntos habitacionais, no ar em produção. Cerca de 60 lotes são polígonos traçados à mão sobre ortofotos de drone: o visitante toca em um e vê preço, área e cômodos. Preço e disponibilidade vêm de uma planilha que o próprio corretor edita, lida no build e revalidada em tempo de execução — a página abre pronta mesmo sem JavaScript. Estático e mobile-first, com orçamento de JS abaixo de 60 KB gzip.",
+        },
+        {
           id: 1,
           title: "Site da Imobiliaria Capitale PNZ",
           description:
@@ -222,6 +228,12 @@ export const translations = {
         },
       ],
       projects: [
+        {
+          id: 7,
+          title: "Morada — Lot Catalog with Aerial Map",
+          description:
+            "Catalog of three housing developments, live in production. Around 60 lots are polygons traced by hand over drone orthophotos: the visitor taps one and sees price, area and rooms. Price and availability come from a spreadsheet the realtor edits, read at build time and revalidated at runtime — the page loads complete even without JavaScript. Static and mobile-first, with a JS budget under 60 KB gzipped.",
+        },
         {
           id: 1,
           title: "Capitale Real Estate Website",
