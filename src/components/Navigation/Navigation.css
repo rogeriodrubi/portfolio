@@ -127,9 +127,12 @@
     display: block;
   }
 
+  /* Ancorado na base da barra (que muda de altura ao rolar), em vez de 70px fixos. */
   .nav-menu {
-    position: fixed;
-    top: 70px;
+    position: absolute;
+    top: 100%;
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
     left: -100%;
     flex-direction: column;
     background: var(--bg-primary);
@@ -160,5 +163,48 @@
 
   .nav-controls {
     gap: var(--spacing-xs);
+  }
+}
+
+/* Celular: barra mais baixa e menu aberto mais compacto. */
+@media (max-width: 768px) {
+  .navigation {
+    padding: 0.6rem 0;
+  }
+
+  .navigation.scrolled {
+    padding: 0.4rem 0;
+  }
+
+  .nav-logo {
+    font-size: 1.25rem;
+  }
+
+  .nav-menu {
+    padding: var(--spacing-xs) 0 var(--spacing-sm);
+  }
+
+  .nav-menu li {
+    padding: 0.25rem var(--spacing-sm);
+  }
+
+  .nav-menu .nav-link {
+    --nav-link-pad-y: 0.8rem;
+  }
+
+  .mobile-menu-toggle {
+    padding: 0.4rem;
+    font-size: 1.35rem;
+  }
+}
+
+/* Telas bem estreitas (~320px): logo, idioma, tema e menu precisam caber numa linha. */
+@media (max-width: 380px) {
+  .nav-logo {
+    font-size: 1.1rem;
+  }
+
+  .nav-controls {
+    gap: 0.4rem;
   }
 }

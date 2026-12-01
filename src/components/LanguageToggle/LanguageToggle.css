@@ -58,3 +58,11 @@
   z-index: 1;
   position: relative;
 }
+
+@media (max-width: 768px) {
+  .language-toggle {
+    padding: 0.4rem 0.7rem;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+}

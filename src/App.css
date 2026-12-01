@@ -31,9 +31,26 @@ section {
   scroll-margin-top: 90px;
 }
 
+/* Mobile: as seções deixam de ocupar a tela inteira e encolhem os respiros.
+   App.css é importado depois dos componentes, então estas regras vencem as
+   de mesma especificidade definidas em cada um (.section-title etc.). O
+   seletor section[id] supera as classes .about, .skills... que travavam
+   min-height: 100vh também no celular. */
 @media (max-width: 768px) {
-  section {
-    padding: var(--spacing-lg) var(--spacing-sm);
+  section,
+  section[id]:not(#hero) {
+    padding: 2.5rem var(--spacing-sm);
     min-height: auto;
+    scroll-margin-top: 64px;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 7vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .section-subtitle {
+    margin-bottom: var(--spacing-md);
   }
 }

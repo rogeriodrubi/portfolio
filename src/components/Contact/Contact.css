@@ -122,6 +122,7 @@
   border: none;
   border-radius: var(--radius-md);
   color: white;
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -220,19 +221,54 @@
 @media (max-width: 968px) {
   .contact-wrapper {
     grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
   }
 }
 
 @media (max-width: 768px) {
-  .contact {
-    padding: var(--spacing-lg) var(--spacing-sm);
+  .contact-wrapper {
+    gap: var(--spacing-sm);
   }
 
   .contact-form {
-    padding: var(--spacing-md);
+    padding: 1.25rem;
+    gap: var(--spacing-sm);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-group label {
+    font-size: 0.95rem;
+  }
+
+  /* Campos ficam em 16px: abaixo disso o iOS dá zoom ao focar. */
+  .form-group textarea {
+    min-height: 110px;
+  }
+
+  .submit-btn {
+    margin-top: 0;
+    padding: 0.85rem 1.5rem;
+  }
+
+  .contact-info {
+    gap: var(--spacing-sm);
   }
 
   .info-card {
-    padding: var(--spacing-md);
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .info-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .social-links {
+    gap: var(--spacing-xs);
+  }
+
+  .download-cv-btn {
+    padding: 0.85rem 1.5rem;
   }
 }

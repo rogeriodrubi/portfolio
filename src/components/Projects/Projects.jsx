@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useSyncExternalStore } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
@@ -8,8 +8,18 @@ import { FaTimes, FaExternalLinkAlt, FaGithub, FaChevronDown, FaChevronUp } from
 import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Projects.css'
 
-// 2 fileiras de 3 no desktop; o resto aparece no botão "Ver mais"
+// 2 fileiras de 3 no desktop; no celular (uma coluna) só 3, para a seção não
+// virar uma rolagem enorme. O resto aparece no botão "Ver mais".
 const INITIAL_COUNT = 6
+const INITIAL_COUNT_MOBILE = 3
+const MOBILE_QUERY = '(max-width: 768px)'
+
+const subscribeMobile = (onChange) => {
+  const mql = window.matchMedia(MOBILE_QUERY)
+  mql.addEventListener('change', onChange)
+  return () => mql.removeEventListener('change', onChange)
+}
+const getIsMobile = () => window.matchMedia(MOBILE_QUERY).matches
 
 const Projects = () => {
   const { language } = useLanguage()
@@ -21,6 +31,8 @@ const Projects = () => {
   const [selectedId, setSelectedId] = useState(null)
   const [showAll, setShowAll] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+  const isMobile = useSyncExternalStore(subscribeMobile, getIsMobile, () => false)
+  const initialCount = isMobile ? INITIAL_COUNT_MOBILE : INITIAL_COUNT
   const toggleRef = useRef(null)
   const triggerRef = useRef(null) // card que abriu o modal, para devolver o foco
   const modalRef = useRef(null)
@@ -38,8 +50,8 @@ const Projects = () => {
   })
 
   const selectedProject = projects.find((p) => p.id === selectedId) || null
-  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT)
-  const hiddenCount = projects.length - INITIAL_COUNT
+  const visibleProjects = showAll ? projects : projects.slice(0, initialCount)
+  const hiddenCount = projects.length - initialCount
 
   const toggleShowAll = () => {
     const collapsing = showAll
@@ -116,7 +128,7 @@ const Projects = () => {
               project={project}
               onOpenModal={openModal}
               labels={t.projects}
-              entering={index >= INITIAL_COUNT}
+              entering={index >= initialCount}
             />
           ))}
         </div>
