@@ -96,18 +96,6 @@ export const portfolioData = {
   ],
   projects: [
     {
-      id: 10,
-      title: "Edifício Morada Jatobá — Fachada Noturna Interativa",
-      description: "Site de venda dos apartamentos de um edifício residencial.",
-      // Print real do site; a prévia animada roda no hover do card e no modal
-      image: "/images/project-morada-jatoba.webp",
-      preview: "/images/project-morada-jatoba-preview.webp",
-      technologies: ["Astro", "TypeScript", "Leaflet", "Cloudflare Workers", "sharp", "Playwright"],
-      demoUrl: "https://edificio-morada-noturno.rogerioczekus.workers.dev/",
-      codeUrl: "",
-      featured: false,
-    },
-    {
       id: 9,
       title: "Loteamento Massangano — Planta Interativa (UNIC)",
       description: "Planta interativa das casas à venda em um loteamento da UNIC Imobiliária.",
