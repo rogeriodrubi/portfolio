@@ -40,9 +40,9 @@ export const translations = {
       subtitle: "Tecnologias e ferramentas que domino",
       categories: {
         frontend: "Frontend",
-        backend: "Backend & Database",
+        backend: "Backend & Banco de Dados",
         ai: "IA & Automação",
-        tools: "Tools & Others",
+        tools: "Ferramentas & Outros",
       },
     },
     projects: {
@@ -63,12 +63,12 @@ export const translations = {
       send: "Enviar Mensagem",
       sending: "Enviando...",
       success: "Mensagem enviada com sucesso!",
-      error: "Erro ao enviar mensagem. Tente novamente.",
+      error: "Não foi possível enviar a mensagem. Tente de novo ou escreva para",
+      fillAll: "Preencha nome, email e mensagem.",
+      mailtoFallback:
+        "Abrimos seu aplicativo de email com a mensagem pronta. É só enviar por lá.",
       downloadCV: "Baixar CV",
       socialMedia: "Redes Sociais",
-      fileNotFound: "Arquivo não encontrado",
-      downloadError:
-        "Erro ao baixar o currículo. Verifique se o arquivo existe.",
     },
     portfolio: {
       personal: {
@@ -201,12 +201,12 @@ export const translations = {
       send: "Send Message",
       sending: "Sending...",
       success: "Message sent successfully!",
-      error: "Error sending message. Please try again.",
+      error: "Couldn't send your message. Try again or write to",
+      fillAll: "Please fill in name, email and message.",
+      mailtoFallback:
+        "We opened your email app with the message ready. Just hit send there.",
       downloadCV: "Download CV",
       socialMedia: "Social Media",
-      fileNotFound: "File not found",
-      downloadError:
-        "Error downloading resume. Please check if the file exists.",
     },
     portfolio: {
       personal: {

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
-import { sendEmail } from '../../utils/emailService'
+import { sendEmail, buildMailtoLink, contactEmail } from '../../utils/emailService'
 import { FaGithub, FaLinkedin, FaDownload } from 'react-icons/fa'
 import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Contact.css'
@@ -18,6 +18,7 @@ const Contact = () => {
     email: '',
     message: '',
   })
+  // type: 'success' | 'info' | 'error'; showEmail: oferece o email como alternativa
   const [status, setStatus] = useState({ type: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -30,50 +31,33 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setIsSubmitting(true)
     setStatus({ type: '', message: '' })
 
-    // Validação básica
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus({ type: 'error', message: t.contact.error })
-      setIsSubmitting(false)
+    // O navegador já valida required/type=email; aqui só barra campos com espaços.
+    const data = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      message: formData.message.trim(),
+    }
+    if (!data.name || !data.email || !data.message) {
+      setStatus({ type: 'error', message: t.contact.fillAll })
       return
     }
 
-    try {
-      const result = await sendEmail(formData)
-      if (result.success) {
-        setStatus({ type: 'success', message: t.contact.success })
-        setFormData({ name: '', email: '', message: '' })
-      } else {
-        setStatus({ type: 'error', message: t.contact.error })
-      }
-    } catch (error) {
-      setStatus({ type: 'error', message: t.contact.error })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+    setIsSubmitting(true)
+    const result = await sendEmail(data)
+    setIsSubmitting(false)
 
-  const handleDownloadCV = async (e) => {
-    e.preventDefault()
-    try {
-      const response = await fetch('/cv/curriculo.pdf')
-      if (!response.ok) {
-        throw new Error(t.contact.fileNotFound)
-      }
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'curriculo.pdf'
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-      window.URL.revokeObjectURL(url)
-    } catch (error) {
-      console.error('Erro ao baixar CV:', error)
-      alert(t.contact.downloadError)
+    if (result.success) {
+      setStatus({ type: 'success', message: t.contact.success })
+      setFormData({ name: '', email: '', message: '' })
+    } else if (result.reason === 'not-configured') {
+      // Sem EmailJS configurado: abre o app de email do visitante com a
+      // mensagem pronta. O formulário fica preenchido caso ele desista.
+      window.location.href = buildMailtoLink(data)
+      setStatus({ type: 'info', message: t.contact.mailtoFallback })
+    } else {
+      setStatus({ type: 'error', message: t.contact.error, showEmail: true })
     }
   }
 
@@ -146,10 +130,14 @@ const Contact = () => {
             </div>
 
             {status.message && (
-              <div
-                className={`form-status ${status.type === 'success' ? 'success' : 'error'}`}
-              >
+              <div className={`form-status ${status.type}`} role="status">
                 {status.message}
+                {status.showEmail && (
+                  <>
+                    {' '}
+                    <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                  </>
+                )}
               </div>
             )}
 
@@ -186,8 +174,9 @@ const Contact = () => {
               </div>
             </div>
 
-            <motion.button
-              onClick={handleDownloadCV}
+            <motion.a
+              href="/cv/curriculo.pdf"
+              download="Curriculo-Rogerio-Drubi.pdf"
               className="download-cv-btn"
               data-swarm
               whileHover={{ scale: 1.05 }}
@@ -195,7 +184,7 @@ const Contact = () => {
             >
               <FaDownload />
               <span>{t.contact.downloadCV}</span>
-            </motion.button>
+            </motion.a>
           </div>
         </div>
       </div>

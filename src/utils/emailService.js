@@ -1,27 +1,52 @@
 import emailjs from '@emailjs/browser'
+import { portfolioData } from '../data/portfolioData'
 
-// Configuração do EmailJS
-// Você precisará criar uma conta em https://www.emailjs.com/
-// e configurar as credenciais abaixo
-const SERVICE_ID = 'your_service_id'
-const TEMPLATE_ID = 'your_template_id'
-const PUBLIC_KEY = 'your_public_key'
+// Credenciais do EmailJS (https://www.emailjs.com/), lidas de variáveis de
+// ambiente. Em desenvolvimento ficam em .env.local (veja .env.example); no
+// deploy, configure as mesmas variáveis no painel da hospedagem.
+// A public key do EmailJS é pública por natureza (vai para o navegador),
+// mas mantê-la fora do código permite trocar de conta sem novo commit.
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
+export const isEmailServiceConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY)
+
+export const contactEmail = portfolioData.personal.email
+
+// Link mailto: com a mensagem pronta, usado quando o EmailJS não está configurado.
+export const buildMailtoLink = ({ name, email, message }) => {
+  const subject = `Contato pelo portfólio - ${name}`
+  const body = `${message}\n\n${name} (${email})`
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+/**
+ * Envia a mensagem do formulário.
+ * Retorna { success: true } ou { success: false, reason: 'not-configured' | 'send-failed' }.
+ */
 export const sendEmail = async (formData) => {
+  if (!isEmailServiceConfigured) {
+    return { success: false, reason: 'not-configured' }
+  }
+
   try {
-    const result = await emailjs.send(
+    // Variáveis disponíveis no template do EmailJS:
+    // {{from_name}}, {{from_email}}, {{reply_to}} e {{message}}
+    await emailjs.send(
       SERVICE_ID,
       TEMPLATE_ID,
       {
         from_name: formData.name,
         from_email: formData.email,
+        reply_to: formData.email,
         message: formData.message,
       },
-      PUBLIC_KEY
+      { publicKey: PUBLIC_KEY }
     )
-    return { success: true, result }
+    return { success: true }
   } catch (error) {
     console.error('EmailJS Error:', error)
-    return { success: false, error }
+    return { success: false, reason: 'send-failed' }
   }
 }
