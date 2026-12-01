@@ -108,12 +108,6 @@ export const translations = {
       ],
       projects: [
         {
-          id: 8,
-          title: "Plataforma Interna de Operações — PS Engenharia",
-          description:
-            "Sistema sob medida que reúne atendimento via WhatsApp, propostas, contratos, homologação de sistemas solares e funil de vendas de uma empresa de energia. Atuo de ponta a ponta (full-stack) em Svelte, TypeScript e Python/FastAPI: redesenhei o funil comercial com kanban e dashboards por vendedor, criei um chat interno em tempo real e um fluxo de aprovação de descontos em níveis. Projeto privado; a ilustração usa dados fictícios e os detalhes técnicos ficam para a conversa.",
-        },
-        {
           id: 7,
           title: "Morada — Catálogo de Lotes com Mapa Aéreo",
           description:
@@ -266,12 +260,6 @@ export const translations = {
         },
       ],
       projects: [
-        {
-          id: 8,
-          title: "Internal Operations Platform — PS Engenharia",
-          description:
-            "Custom system that brings together WhatsApp customer service, proposals, contracts, solar system utility approval and the sales funnel of an energy company. I work across the full stack with Svelte, TypeScript and Python/FastAPI: I redesigned the sales funnel with a kanban and per-rep dashboards, built a real-time internal chat and a multi-level discount approval flow. Private project; the illustration uses fictitious data, and I'm happy to go over the technical details in a conversation.",
-        },
         {
           id: 7,
           title: "Morada — Lot Catalog with Aerial Map",

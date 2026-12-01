@@ -96,27 +96,6 @@ export const portfolioData = {
   ],
   projects: [
     {
-      id: 8,
-      title: "Plataforma Interna de Operações — PS Engenharia",
-      description:
-        "Estudo de caso de projeto privado: ERP/CRM sob medida para uma empresa de energia solar.",
-      // Ilustração com dados fictícios (o código e as telas reais são privados)
-      image: "/images/project-ops-platform.svg",
-      technologies: [
-        "Svelte 5",
-        "TypeScript",
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "WebSocket",
-        "Docker",
-        "Playwright",
-      ],
-      demoUrl: "",
-      codeUrl: "",
-      featured: true,
-    },
-    {
       id: 7,
       title: "Morada — Catálogo de Lotes com Mapa Aéreo",
       description:
