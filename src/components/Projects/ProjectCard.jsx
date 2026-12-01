@@ -6,10 +6,8 @@ const ProjectCard = ({ project, index, onOpenModal, featuredLabel = 'Featured' }
   return (
     <motion.div
       className="project-card"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      data-swarm
+      data-swarm-label="<card>"
       whileHover={{ y: -10, scale: 1.02 }}
     >
       <div className="project-image-wrapper">

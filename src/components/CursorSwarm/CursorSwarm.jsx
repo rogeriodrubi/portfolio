@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { skipAllSwarms } from './swarmControl'
 import './CursorSwarm.css'
 
 // Cores literais (hex) porque o fundo da caixa de seleção usa a cor + alfa.
@@ -7,11 +8,12 @@ import './CursorSwarm.css'
 const COLORS = ['#27b46e', '#c59503', '#e03232', '#0e9f9a', '#31ce80', '#d97706', '#04686b']
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
-const STAGGER = 0.18 // segundos entre a saída de cada cursor
+const STAGGER_MS = 140 // intervalo entre cursores que saem juntos
+const FIRST_DELAY_MS = 150
 
 /**
  * Um cursor: voa até o canto do elemento, arrasta uma caixa de seleção
- * até o canto oposto, "solta" o elemento (onReveal) e sai da tela.
+ * até o canto oposto, revela o elemento e sai da tela.
  * As fases são declarativas para funcionar bem com o StrictMode.
  */
 const SwarmCursor = ({ job, onReveal, onDone }) => {
@@ -39,9 +41,9 @@ const SwarmCursor = ({ job, onReveal, onDone }) => {
   const handleComplete = () => {
     if (phase === 'enter') setPhase('drag')
     else if (phase === 'drag') {
-      onReveal(job.id)
+      onReveal(job)
       setPhase('leave')
-    } else onDone(job.id)
+    } else onDone(job)
   }
 
   return (
@@ -77,100 +79,154 @@ const SwarmCursor = ({ job, onReveal, onDone }) => {
   )
 }
 
-// Ponto fora da área visível, distribuído pelas bordas conforme o índice.
-const edgePoint = (i, w, h, salt) => {
+// Ponto logo fora da tela visível (vp, em coordenadas da seção),
+// distribuído pelas quatro bordas conforme o índice.
+const edgePoint = (i, vp, salt) => {
   const side = (i + salt) % 4
-  const t = ((i * 37 + salt * 53) % 100) / 100
-  const m = 60
-  if (side === 0) return { x: t * w, y: -m }
-  if (side === 1) return { x: w + m, y: t * h }
-  if (side === 2) return { x: t * w, y: h + m }
-  return { x: -m, y: t * h }
+  const t = 0.1 + (((i * 37 + salt * 53) % 100) / 100) * 0.8
+  const m = 40
+  if (side === 0) return { x: vp.x + t * vp.w, y: vp.y - m }
+  if (side === 1) return { x: vp.x + vp.w + m, y: vp.y + t * vp.h }
+  if (side === 2) return { x: vp.x + t * vp.w, y: vp.y + vp.h + m }
+  return { x: vp.x - m, y: vp.y + t * vp.h }
 }
 
+const byDocumentOrder = (a, b) =>
+  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+
 /**
- * Sobreposição com vários cursores que "montam" os elementos marcados com
- * data-swarm="<id>" dentro de containerRef.
- *  - onReveal(id): o elemento pode aparecer
- *  - onFinish(): todos os cursores terminaram (ou a animação foi pulada)
+ * Sobreposição de uma seção (containerRef). Cada elemento [data-swarm]
+ * ganha um cursor quando entra na tela; quando todos foram montados,
+ * chama onFinish.
  */
-const CursorSwarm = ({ containerRef, onReveal, onFinish, skipLabel }) => {
-  const [jobs, setJobs] = useState(null)
-  const pendingRef = useRef(0)
+const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
+  const [jobs, setJobs] = useState([])
+  const [inFlight, setInFlight] = useState(0)
+  const inFlightRef = useRef(0)
+  const nextSlotRef = useRef(0)
+  const counterRef = useRef(0)
+  const checkDoneRef = useRef(() => {})
 
-  // Mede os alvos depois que as fontes carregaram, para as caixas baterem.
   useEffect(() => {
-    let cancelled = false
-    const fontsReady = document.fonts?.ready ?? Promise.resolve()
+    const container = containerRef.current
+    if (!container) return
 
-    fontsReady.then(() => {
-      if (cancelled || !containerRef.current) return
-      const container = containerRef.current
+    // Termina quando não há cursor voando e nenhum alvo ainda escondido.
+    // Consultar o DOM (em vez de contar) cobre elementos que o React troque.
+    checkDoneRef.current = () => {
+      if (inFlightRef.current > 0) return
+      if (!container.querySelector('[data-swarm]:not([data-swarm-revealed])')) onFinish()
+    }
+    if (!container.querySelector('[data-swarm]')) {
+      onFinish()
+      return
+    }
+
+    const dispatch = (els) => {
       const box = container.getBoundingClientRect()
-      const targets = [...container.querySelectorAll('[data-swarm]')]
+      // a área visível da janela, em coordenadas da seção
+      const vp = { x: -box.left, y: -box.top, w: window.innerWidth, h: window.innerHeight }
+      const now = performance.now()
 
-      if (targets.length === 0) {
-        onFinish()
-        return
-      }
-
-      const list = targets.map((el, i) => {
+      const newJobs = els.map((el) => {
         const r = el.getBoundingClientRect()
+        const slot = Math.max(now + FIRST_DELAY_MS, nextSlotRef.current)
+        nextSlotRef.current = slot + STAGGER_MS
+        const n = counterRef.current++
         return {
-          id: el.dataset.swarm,
-          label: el.dataset.swarmLabel || el.tagName.toLowerCase(),
+          id: n,
+          el,
+          label: el.dataset.swarmLabel || `<${el.tagName.toLowerCase()}>`,
           rect: { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height },
-          start: edgePoint(i, box.width, box.height, 0),
-          exit: edgePoint(i, box.width, box.height, 2),
-          color: COLORS[i % COLORS.length],
-          delay: 0.15 + i * STAGGER,
+          start: edgePoint(n, vp, 0),
+          exit: edgePoint(n, vp, 2),
+          color: COLORS[n % COLORS.length],
+          delay: (slot - now) / 1000,
         }
       })
-      pendingRef.current = list.length
-      setJobs(list)
+      inFlightRef.current += newJobs.length
+      setInFlight(inFlightRef.current)
+      setJobs((list) => [...list, ...newJobs])
+    }
+
+    let cancelled = false
+    let observer
+    let mutations
+    const tracked = new WeakSet()
+    const observeNewTargets = () => {
+      container.querySelectorAll('[data-swarm]:not([data-swarm-revealed])').forEach((el) => {
+        if (tracked.has(el)) return
+        tracked.add(el)
+        observer.observe(el)
+      })
+    }
+    // Espera as fontes para as caixas baterem com o texto final.
+    const fontsReady = document.fonts?.ready ?? Promise.resolve()
+    fontsReady.then(() => {
+      if (cancelled) return
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target)
+          if (visible.length === 0) return
+          visible.forEach((el) => observer.unobserve(el))
+          dispatch(visible.sort(byDocumentOrder))
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.15 }
+      )
+      observeNewTargets()
+      // Alvos que aparecerem depois (re-render, troca de idioma) também entram.
+      mutations = new MutationObserver(observeNewTargets)
+      mutations.observe(container, { childList: true, subtree: true })
     })
 
     return () => {
       cancelled = true
+      observer?.disconnect()
+      mutations?.disconnect()
     }
   }, [containerRef, onFinish])
 
-  // Esc pula a animação; redimensionar no meio também (as medidas ficariam erradas).
+  // Esc pula tudo; mudar a largura também (as posições ficariam erradas).
+  // Só a largura: no celular a barra de endereço muda a altura ao rolar.
   useEffect(() => {
     const startWidth = window.innerWidth
-    const onKey = (e) => e.key === 'Escape' && onFinish()
-    // Só a largura importa: no celular a barra de endereço muda a altura.
-    const onResize = () => window.innerWidth !== startWidth && onFinish()
+    const onKey = (e) => e.key === 'Escape' && skipAllSwarms()
+    const onResize = () => window.innerWidth !== startWidth && skipAllSwarms()
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', onResize)
     }
-  }, [onFinish])
+  }, [])
+
+  const handleReveal = (job) => job.el.setAttribute('data-swarm-revealed', '')
 
   const handleDone = () => {
-    pendingRef.current -= 1
-    if (pendingRef.current === 0) onFinish()
+    inFlightRef.current -= 1
+    setInFlight(inFlightRef.current)
+    checkDoneRef.current()
   }
 
   return (
     <>
       <div className="swarm-layer" aria-hidden="true">
-        {jobs?.map((job) => (
-          <SwarmCursor key={job.id} job={job} onReveal={onReveal} onDone={handleDone} />
+        {jobs.map((job) => (
+          <SwarmCursor key={job.id} job={job} onReveal={handleReveal} onDone={handleDone} />
         ))}
       </div>
-      <motion.button
-        type="button"
-        className="swarm-skip"
-        onClick={onFinish}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-      >
-        {skipLabel} <kbd>Esc</kbd>
-      </motion.button>
+      {inFlight > 0 && (
+        <motion.button
+          type="button"
+          className="swarm-skip"
+          onClick={skipAllSwarms}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+        >
+          {skipLabel} <kbd>Esc</kbd>
+        </motion.button>
+      )}
     </>
   )
 }

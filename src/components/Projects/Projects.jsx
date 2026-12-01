@@ -1,17 +1,18 @@
 import { useState, useRef, useEffect } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
 import ProjectCard from './ProjectCard'
 import { FaTimes, FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
+import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Projects.css'
 
 const Projects = () => {
   const { language } = useLanguage()
   const t = translations[language]
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const swarm = useCursorSwarm(ref)
   const [selectedProject, setSelectedProject] = useState(null)
 
   // Mesclar projetos traduzidos com dados estáticos
@@ -35,28 +36,6 @@ const Projects = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language])
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut',
-      },
-    },
-  }
-
   const openModal = (project) => {
     setSelectedProject(project)
   }
@@ -66,19 +45,15 @@ const Projects = () => {
   }
 
   return (
-    <section id="projects" ref={ref} className="projects">
-      <motion.div
-        className="projects-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
+    <section id="projects" ref={ref} className="projects" {...swarm.scopeProps}>
+      {swarm.overlay}
+      <div className="projects-content">
+        <h2 className="section-title" data-swarm>
           {t.projects.title}
-        </motion.h2>
-        <motion.p className="section-subtitle" variants={itemVariants}>
+        </h2>
+        <p className="section-subtitle" data-swarm>
           {t.projects.subtitle}
-        </motion.p>
+        </p>
 
         <div className="projects-grid">
           {projects.map((project, index) => (
@@ -91,7 +66,7 @@ const Projects = () => {
             />
           ))}
         </div>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {selectedProject && (

@@ -1,17 +1,18 @@
 import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
 import { sendEmail } from '../../utils/emailService'
 import { FaGithub, FaLinkedin, FaDownload } from 'react-icons/fa'
+import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Contact.css'
 
 const Contact = () => {
   const { language } = useLanguage()
   const t = translations[language]
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const swarm = useCursorSwarm(ref)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -19,28 +20,6 @@ const Contact = () => {
   })
   const [status, setStatus] = useState({ type: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut',
-      },
-    },
-  }
 
   const handleChange = (e) => {
     setFormData({
@@ -112,27 +91,19 @@ const Contact = () => {
   ]
 
   return (
-    <section id="contact" ref={ref} className="contact">
-      <motion.div
-        className="contact-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
+    <section id="contact" ref={ref} className="contact" {...swarm.scopeProps}>
+      {swarm.overlay}
+      <div className="contact-content">
+        <h2 className="section-title" data-swarm>
           {t.contact.title}
-        </motion.h2>
-        <motion.p className="section-subtitle" variants={itemVariants}>
+        </h2>
+        <p className="section-subtitle" data-swarm>
           {t.contact.subtitle}
-        </motion.p>
+        </p>
 
         <div className="contact-wrapper">
-          <motion.form
-            className="contact-form"
-            onSubmit={handleSubmit}
-            variants={itemVariants}
-          >
-            <div className="form-group">
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-group" data-swarm data-swarm-label="<input>">
               <label htmlFor="name">{t.contact.name}</label>
               <input
                 type="text"
@@ -146,7 +117,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="form-group" data-swarm data-swarm-label="<input>">
               <label htmlFor="email">{t.contact.email}</label>
               <input
                 type="email"
@@ -160,7 +131,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="form-group" data-swarm data-swarm-label="<textarea>">
               <label htmlFor="message">{t.contact.message}</label>
               <textarea
                 id="message"
@@ -185,16 +156,17 @@ const Contact = () => {
             <motion.button
               type="submit"
               className="submit-btn"
+              data-swarm
               disabled={isSubmitting}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
               {isSubmitting ? t.contact.sending : t.contact.send}
             </motion.button>
-          </motion.form>
+          </form>
 
-          <motion.div className="contact-info" variants={itemVariants}>
-            <div className="info-card">
+          <div className="contact-info">
+            <div className="info-card" data-swarm>
               <h3>{t.contact.socialMedia}</h3>
               <div className="social-links">
                 {socialLinks.map((social, index) => (
@@ -217,15 +189,16 @@ const Contact = () => {
             <motion.button
               onClick={handleDownloadCV}
               className="download-cv-btn"
+              data-swarm
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <FaDownload />
               <span>{t.contact.downloadCV}</span>
             </motion.button>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

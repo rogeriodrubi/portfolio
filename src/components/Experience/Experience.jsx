@@ -1,16 +1,16 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
 import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa'
+import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Experience.css'
 
 const Experience = () => {
   const { language } = useLanguage()
   const t = translations[language]
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const swarm = useCursorSwarm(ref)
 
   const experienceData = t.portfolio.experience[0] || {
     company: '',
@@ -24,42 +24,16 @@ const Experience = () => {
     technologies: portfolioData.experience[0]?.technologies || [],
   }
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut',
-      },
-    },
-  }
-
   return (
-    <section id="experience" ref={ref} className="experience">
-      <motion.div
-        className="experience-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
+    <section id="experience" ref={ref} className="experience" {...swarm.scopeProps}>
+      {swarm.overlay}
+      <div className="experience-content">
+        <h2 className="section-title" data-swarm>
           {t.experience.title}
-        </motion.h2>
+        </h2>
 
-        <motion.div className="experience-card" variants={itemVariants}>
-          <div className="experience-header">
+        <div className="experience-card" data-swarm>
+          <div className="experience-header" data-swarm>
             <div className="experience-icon">
               <FaBriefcase />
             </div>
@@ -70,14 +44,14 @@ const Experience = () => {
           </div>
 
           <div className="experience-details">
-            <div className="experience-meta">
+            <div className="experience-meta" data-swarm>
               <div className="meta-item">
                 <FaCalendarAlt className="meta-icon" />
                 <span>{experience.period}</span>
               </div>
             </div>
 
-            <p className="experience-description">{experience.description}</p>
+            <p className="experience-description" data-swarm>{experience.description}</p>
 
             {experience.responsibilities && experience.responsibilities.length > 0 && (
               <div className="experience-responsibilities">
@@ -86,21 +60,17 @@ const Experience = () => {
                 </h5>
                 <ul className="responsibilities-list">
                   {experience.responsibilities.map((responsibility, index) => (
-                    <motion.li
-                      key={index}
-                      variants={itemVariants}
-                      className="responsibility-item"
-                    >
+                    <li key={index} className="responsibility-item" data-swarm>
                       <span className="responsibility-bullet"></span>
                       {responsibility}
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
 
             {experience.technologies && experience.technologies.length > 0 && (
-              <div className="experience-technologies">
+              <div className="experience-technologies" data-swarm>
                 <h5 className="technologies-title">{t.experience.technologies}:</h5>
                 <div className="technologies-tags">
                   {experience.technologies.map((tech, index) => (
@@ -112,8 +82,8 @@ const Experience = () => {
               </div>
             )}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

@@ -1,3 +1,16 @@
+/* Elementos marcados com data-swarm ficam invisíveis até um cursor
+   montá-los. Fora da animação (scope "done") nada disso se aplica,
+   então as transições e hovers originais de cada componente voltam. */
+[data-swarm-scope='running'] [data-swarm] {
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+
+[data-swarm-scope='running'] [data-swarm]:not([data-swarm-revealed]) {
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
 .swarm-layer {
   position: absolute;
   inset: 0;
@@ -36,10 +49,10 @@
 }
 
 .swarm-skip {
-  position: absolute;
+  position: fixed;
   right: var(--spacing-md);
   bottom: var(--spacing-md);
-  z-index: 4;
+  z-index: 1000;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

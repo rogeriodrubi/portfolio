@@ -1,17 +1,57 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
 import * as Icons from 'react-icons/fa'
 import { FaCode, FaTerminal, FaProjectDiagram } from 'react-icons/fa'
+import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Skills.css'
+
+// Mapeamento de ícones
+const iconMap = {
+  // Frontend
+  FaHtml5: Icons.FaHtml5,
+  FaCss3Alt: Icons.FaCss3Alt,
+  FaJs: Icons.FaJs,
+  FaReact: Icons.FaReact,
+  FaWordpress: Icons.FaWordpress,
+  // Backend & Database
+  FaPhp: Icons.FaPhp,
+  FaNode: Icons.FaNode,
+  FaPython: Icons.FaPython,
+  // Tools & Others
+  FaGitAlt: Icons.FaGitAlt,
+  FaLinux: Icons.FaLinux,
+  FaTerminal: FaTerminal,
+  FaProjectDiagram: FaProjectDiagram,
+  // Fallback para todos os outros
+  FaCode: FaCode,
+}
+
+// Fora de Skills para não ser recriado a cada render.
+const SkillCard = ({ skill }) => {
+  const IconComponent = iconMap[skill.icon] || FaCode
+
+  return (
+    <motion.div
+      className="skill-card"
+      data-swarm
+      whileHover={{ scale: 1.05, y: -5 }}
+    >
+      <div className="skill-icon-wrapper">
+        <IconComponent className="skill-icon" />
+      </div>
+      <h4 className="skill-name">{skill.name}</h4>
+    </motion.div>
+  )
+}
 
 const Skills = () => {
   const { language } = useLanguage()
   const t = translations[language]
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const swarm = useCursorSwarm(ref)
 
   // Mapeamento de categorias
   const categoryMap = {
@@ -21,100 +61,28 @@ const Skills = () => {
     'Tools & Others': t.skills.categories.tools,
   }
 
-  // Mapeamento de ícones
-  const iconMap = {
-    // Frontend
-    FaHtml5: Icons.FaHtml5,
-    FaCss3Alt: Icons.FaCss3Alt,
-    FaJs: Icons.FaJs,
-    FaReact: Icons.FaReact,
-    FaWordpress: Icons.FaWordpress,
-    // Backend & Database
-    FaPhp: Icons.FaPhp,
-    FaNode: Icons.FaNode,
-    FaPython: Icons.FaPython,
-    // Tools & Others
-    FaGitAlt: Icons.FaGitAlt,
-    FaLinux: Icons.FaLinux,
-    FaTerminal: FaTerminal,
-    FaProjectDiagram: FaProjectDiagram,
-    // Fallback para todos os outros
-    FaCode: FaCode,
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-  }
-
-  const SkillCard = ({ skill, index }) => {
-    const IconComponent = iconMap[skill.icon] || FaCode
-
-    return (
-      <motion.div
-        className="skill-card"
-        variants={itemVariants}
-        whileHover={{ scale: 1.05, y: -5 }}
-      >
-        <div className="skill-icon-wrapper">
-          <IconComponent className="skill-icon" />
-        </div>
-        <h4 className="skill-name">{skill.name}</h4>
-      </motion.div>
-    )
-  }
-
   return (
-    <section id="skills" ref={ref} className="skills">
-      <motion.div
-        className="skills-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
+    <section id="skills" ref={ref} className="skills" {...swarm.scopeProps}>
+      {swarm.overlay}
+      <div className="skills-content">
+        <h2 className="section-title" data-swarm>
           {t.skills.title}
-        </motion.h2>
-        <motion.p className="section-subtitle" variants={itemVariants}>
+        </h2>
+        <p className="section-subtitle" data-swarm>
           {t.skills.subtitle}
-        </motion.p>
+        </p>
 
         {portfolioData.skills.map((category, categoryIndex) => (
-          <motion.div
-            key={categoryIndex}
-            className="skills-category"
-            variants={itemVariants}
-          >
-            <h3 className="category-title">{categoryMap[category.category] || category.category}</h3>
+          <div key={categoryIndex} className="skills-category">
+            <h3 className="category-title" data-swarm>{categoryMap[category.category] || category.category}</h3>
             <div className="skills-grid">
               {category.items.map((skill, index) => (
-                <SkillCard
-                  key={index}
-                  skill={skill}
-                  index={categoryIndex * 10 + index}
-                />
+                <SkillCard key={index} skill={skill} />
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </section>
   )
 }

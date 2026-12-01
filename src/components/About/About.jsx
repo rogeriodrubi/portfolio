@@ -1,15 +1,53 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useInView } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
+import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './About.css'
+
+// Fora de About: declarado dentro, o React recriava o elemento a cada
+// render (perdendo o estado da contagem e a marca da animação de cursores).
+const Counter = ({ end, suffix, label, start }) => {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!start) return
+    const duration = 2000
+    const steps = 60
+    const increment = end / steps
+    const stepDuration = duration / steps
+
+    let current = 0
+    const timer = setInterval(() => {
+      current += increment
+      if (current >= end) {
+        setCount(end)
+        clearInterval(timer)
+      } else {
+        setCount(Math.floor(current))
+      }
+    }, stepDuration)
+
+    return () => clearInterval(timer)
+  }, [start, end])
+
+  return (
+    <div className="stat-item" data-swarm>
+      <div className="stat-number">
+        {count}{suffix}
+      </div>
+      <div className="stat-label">{label}</div>
+    </div>
+  )
+}
 
 const About = () => {
   const { language } = useLanguage()
   const t = translations[language]
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const swarm = useCursorSwarm(ref)
   const [counted, setCounted] = useState(false)
   const [imageError, setImageError] = useState(false)
 
@@ -25,78 +63,17 @@ const About = () => {
     }
   }, [isInView, counted])
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut',
-      },
-    },
-  }
-
-  const Counter = ({ end, suffix, label }) => {
-    const [count, setCount] = useState(0)
-
-    useEffect(() => {
-      if (isInView && counted) {
-        const duration = 2000
-        const steps = 60
-        const increment = end / steps
-        const stepDuration = duration / steps
-
-        let current = 0
-        const timer = setInterval(() => {
-          current += increment
-          if (current >= end) {
-            setCount(end)
-            clearInterval(timer)
-          } else {
-            setCount(Math.floor(current))
-          }
-        }, stepDuration)
-
-        return () => clearInterval(timer)
-      }
-    }, [isInView, counted, end])
-
-    return (
-      <motion.div className="stat-item" variants={itemVariants}>
-        <div className="stat-number">
-          {count}{suffix}
-        </div>
-        <div className="stat-label">{label}</div>
-      </motion.div>
-    )
-  }
-
   return (
-    <section id="about" ref={ref} className="about">
-      <motion.div
-        className="about-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
+    <section id="about" ref={ref} className="about" {...swarm.scopeProps}>
+      {swarm.overlay}
+      <div className="about-content">
+        <h2 className="section-title" data-swarm>
           {t.about.title}
-        </motion.h2>
+        </h2>
 
         <div className="about-wrapper">
-          <motion.div className="about-text" variants={itemVariants}>
-            <div className="about-image-wrapper">
+          <div className="about-text">
+            <div className="about-image-wrapper" data-swarm data-swarm-label="<img>">
               <div className="about-image">
                 {portfolioData.personal.photo && !imageError ? (
                   <img 
@@ -113,23 +90,24 @@ const About = () => {
                 <div className="image-glow"></div>
               </div>
             </div>
-            <p className="about-description">
+            <p className="about-description" data-swarm>
               {t.portfolio.personal.bio || t.about.description}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div className="about-stats" variants={itemVariants}>
+          <div className="about-stats">
             {stats.map((stat, index) => (
               <Counter
                 key={index}
                 end={stat.number}
                 suffix={stat.suffix}
                 label={stat.label}
+                start={isInView && counted}
               />
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
