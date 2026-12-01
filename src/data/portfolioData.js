@@ -120,7 +120,7 @@ export const portfolioData = {
       // Ilustração genérica: as imagens reais do prédio ainda são confidenciais
       image: "/images/project-morada-jatoba.svg",
       technologies: ["Astro", "TypeScript", "Leaflet", "Cloudflare Workers", "sharp", "Playwright"],
-      demoUrl: "",
+      demoUrl: "https://edificio-morada-noturno.rogerioczekus.workers.dev/",
       codeUrl: "",
       featured: false,
     },
@@ -130,7 +130,7 @@ export const portfolioData = {
       description: "Planta interativa das casas à venda em um loteamento da UNIC Imobiliária.",
       image: "/images/project-massangano.jpg",
       technologies: ["Astro", "TypeScript", "Leaflet", "Python", "PyMuPDF", "Cloudflare Workers", "Playwright"],
-      demoUrl: "",
+      demoUrl: "https://loteamento-massangano.rogerioczekus.workers.dev/",
       codeUrl: "",
       featured: false,
     },
