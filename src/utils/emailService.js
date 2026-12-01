@@ -31,12 +31,21 @@ export const sendEmail = async (formData) => {
   }
 
   try {
-    // Variáveis disponíveis no template do EmailJS:
-    // {{from_name}}, {{from_email}}, {{reply_to}} e {{message}}
+    // Variáveis disponíveis no template do EmailJS. Mandamos os dois padrões:
+    // {{name}}, {{email}}, {{time}} (template "Contact Us" padrão do EmailJS)
+    // e {{from_name}}, {{from_email}}, {{reply_to}}; {{message}} em ambos.
+    const time = new Date().toLocaleString('pt-BR', {
+      timeZone: 'America/Bahia',
+      dateStyle: 'short',
+      timeStyle: 'short',
+    })
     await emailjs.send(
       SERVICE_ID,
       TEMPLATE_ID,
       {
+        name: formData.name,
+        email: formData.email,
+        time,
         from_name: formData.name,
         from_email: formData.email,
         reply_to: formData.email,
