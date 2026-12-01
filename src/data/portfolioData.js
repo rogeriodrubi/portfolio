@@ -114,6 +114,27 @@ export const portfolioData = {
       featured: true,
     },
     {
+      id: 10,
+      title: "Edifício Morada Jatobá — Fachada Noturna Interativa",
+      description: "Site de venda dos apartamentos de um edifício residencial.",
+      // Ilustração genérica: as imagens reais do prédio ainda são confidenciais
+      image: "/images/project-morada-jatoba.svg",
+      technologies: ["Astro", "TypeScript", "Leaflet", "Cloudflare Workers", "sharp", "Playwright"],
+      demoUrl: "",
+      codeUrl: "",
+      featured: false,
+    },
+    {
+      id: 9,
+      title: "Loteamento Massangano — Planta Interativa (UNIC)",
+      description: "Planta interativa das casas à venda em um loteamento da UNIC Imobiliária.",
+      image: "/images/project-massangano.jpg",
+      technologies: ["Astro", "TypeScript", "Leaflet", "Python", "PyMuPDF", "Cloudflare Workers", "Playwright"],
+      demoUrl: "",
+      codeUrl: "",
+      featured: false,
+    },
+    {
       id: 1,
       title: "Site da Imobiliaria Capitale",
       description:
