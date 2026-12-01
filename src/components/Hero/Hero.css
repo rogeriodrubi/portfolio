@@ -170,6 +170,17 @@
   background: rgba(102, 126, 234, 0.1);
 }
 
+/* Largura do próprio conteúdo: é o tamanho da caixa que os cursores desenham. */
+.hero-greeting,
+.hero-name,
+.hero-subtitle-wrapper,
+.hero-scroll-wrapper {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .hero-scroll-indicator {
   display: flex;
   flex-direction: column;

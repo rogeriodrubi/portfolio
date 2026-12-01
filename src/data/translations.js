@@ -17,6 +17,7 @@ export const translations = {
       viewProjects: "Ver Projetos",
       contactMe: "Entre em Contato",
       scrollDown: "Role para explorar",
+      skipIntro: "Pular animação",
     },
     about: {
       title: "Sobre Mim",
@@ -154,6 +155,7 @@ export const translations = {
       viewProjects: "View Projects",
       contactMe: "Contact Me",
       scrollDown: "Scroll to explore",
+      skipIntro: "Skip animation",
     },
     about: {
       title: "About Me",

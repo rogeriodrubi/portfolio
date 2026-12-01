@@ -1,0 +1,78 @@
+.swarm-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.swarm-box {
+  position: absolute;
+  border: 1.5px dashed;
+  border-radius: 6px;
+}
+
+.swarm-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  /* a ponta da seta fica exatamente em (x, y) */
+  margin: -2px 0 0 -4px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  will-change: transform;
+}
+
+.swarm-label {
+  margin: 16px 0 0 -4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.swarm-skip {
+  position: absolute;
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--text-secondary);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.swarm-skip:hover,
+.swarm-skip:focus-visible {
+  border-color: var(--text-primary);
+}
+
+.swarm-skip kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--text-secondary);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .swarm-skip {
+    right: var(--spacing-sm);
+    bottom: var(--spacing-sm);
+  }
+
+  .swarm-skip kbd {
+    display: none;
+  }
+}
