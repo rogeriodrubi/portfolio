@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
-import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaBriefcase, FaCalendarAlt } from 'react-icons/fa'
 import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Experience.css'
 

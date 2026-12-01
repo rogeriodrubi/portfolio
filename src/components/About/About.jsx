@@ -48,7 +48,6 @@ const About = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
   const swarm = useCursorSwarm(ref)
-  const [counted, setCounted] = useState(false)
   const [imageError, setImageError] = useState(false)
 
   const stats = [
@@ -56,12 +55,6 @@ const About = () => {
     { number: 10, suffix: '+', label: t.about.statsProjects },
     { number: 10, suffix: '+', label: t.about.statsTech },
   ]
-
-  useEffect(() => {
-    if (isInView && !counted) {
-      setCounted(true)
-    }
-  }, [isInView, counted])
 
   return (
     <section id="about" ref={ref} className="about" {...swarm.scopeProps}>
@@ -102,7 +95,7 @@ const About = () => {
                 end={stat.number}
                 suffix={stat.suffix}
                 label={stat.label}
-                start={isInView && counted}
+                start={isInView}
               />
             ))}
           </div>

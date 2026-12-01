@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { FaExternalLinkAlt, FaGithub, FaEye } from 'react-icons/fa'
 import './Projects.css'
 
-const ProjectCard = ({ project, index, onOpenModal, featuredLabel = 'Featured' }) => {
+const ProjectCard = ({ project, onOpenModal, featuredLabel = 'Featured' }) => {
   return (
     <motion.div
       className="project-card"

@@ -56,11 +56,10 @@ const Projects = () => {
         </p>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
-              index={index}
               onOpenModal={openModal}
               featuredLabel={t.projects.featured}
             />

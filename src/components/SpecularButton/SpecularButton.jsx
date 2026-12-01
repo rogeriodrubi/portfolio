@@ -106,7 +106,11 @@ const SpecularButton = ({
   const fxRef = useRef(null)
   const propsRef = useRef({})
 
-  propsRef.current = { radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate }
+  // Atualiza o ref num efeito (escrever em ref durante o render é proibido no
+  // React 19). Declarado antes do efeito do WebGL, então roda antes dele.
+  useEffect(() => {
+    propsRef.current = { radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate }
+  })
 
   useEffect(() => {
     const btn = btnRef.current
