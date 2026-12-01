@@ -2,8 +2,9 @@
 export const portfolioData = {
   personal: {
     name: "Rogerio von Czekus Drubi",
-    title: "Desenvolvedor Web | AI-Augmented Developer",
-    bio: "Desenvolvedor Web | Graduando em Engenharia da Computação (UNIVASF), proficiente em JavaScript (ES6+), focado no ecossistema React. Experiência na implementação de sistemas web modernos utilizando SQL e integração de APIs, bem como boas práticas de IA-Augmented/Spec Driven Development, transformando requisitos em especificações técnicas precisas e priorizando a criação de sistemas previsíveis, modulares e de fácil manutenção.",
+    title: "Engenheiro de Software",
+    // Tecnologias destacadas na frase do topo (Hero)
+    heroTech: ["TypeScript", "React", "Svelte", "Python"],
     photo: "/images/profile.jpg",
     email: "rogerioczekus@gmail.com",
     phone: "+55 (74) 98855-6918",
@@ -15,79 +16,106 @@ export const portfolioData = {
       instagram: "",
     },
   },
+  // Textos (cargo, descrição, entregas) ficam em translations.js, na mesma ordem.
   experience: [
     {
-      id: 1,
-      company: "UNIVASF - CPA",
-      position: "Interno de TI",
-      period: "Novembro 2023 - Novembro 2025",
-      description:
-        "Atuação em desenvolvimento web, automação com IA e desenvolvimento de agentes inteligentes para otimização de processos institucionais.",
-      responsibilities: [
-        "Desenvolvi fluxos de automação no n8n integrados a LLMs para análise de dados de grandes pesquisas institucionais, reduzindo o tempo de elaboração do relatório anual em 40%",
-        "Atuei no desenvolvimento do front da nova plataforma de avaliação para substituir sistemas legados, utilizando Engenharia de Prompt com Taskmaster para gerenciamento de tarefas e mantendo versionamento rigoroso via Git",
-        "Implementei agentes de IA para triagem e resposta automática de e-mails, otimizando o fluxo de atendimento da secretaria ao automatizar protocolos padrões e encaminhamentos inteligentes melhorando e acelerando o suporte técnico à comunidade acadêmica",
-        "Desenvolvi e mantive sistemas web internos, garantindo alta disponibilidade e melhorias contínuas em funcionalidades acessadas por docentes e equipes técnicas",
-      ],
+      id: 2,
+      current: true,
       technologies: [
-        "LLMs",
-        "Google Sheets",
-        "CSV",
-        "Gmail API",
-        "MySQL",
-        "HTML",
-        "CSS",
-        "WordPress",
-        "n8n",
-        "PHP",
-        "Scrum",
-        "Git",
-        "Linux",
-        "Bash",
+        "Svelte",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "WebSocket",
+        "Docker",
+        "Pytest",
+        "Vitest",
+        "Playwright",
+        "Claude Code",
       ],
-      logo: "/images/univasf-logo.png",
+    },
+    {
+      id: 1,
+      current: false,
+      technologies: ["WordPress", "MySQL", "LimeSurvey", "APIs de LLM", "Scrum"],
     },
   ],
+  // category: chave em translations.skills.categories; icon: nome em iconMap (Skills.jsx)
   skills: [
     {
-      category: "Frontend",
+      category: "frontend",
       items: [
-        { name: "HTML5", level: 95, icon: "FaHtml5" },
-        { name: "CSS3", level: 90, icon: "FaCss3Alt" },
-        { name: "JavaScript", level: 90, icon: "FaJs" },
-        { name: "React", level: 80, icon: "FaReact" },
-        { name: "WordPress", level: 75, icon: "FaWordpress" },
+        { name: "TypeScript", icon: "SiTypescript" },
+        { name: "React", icon: "SiReact" },
+        { name: "Svelte", icon: "SiSvelte" },
+        { name: "Tailwind CSS", icon: "SiTailwindcss" },
       ],
     },
     {
-      category: "Backend & Database",
+      category: "backend",
       items: [
-        { name: "Python", level: 75, icon: "FaPython" },
-        { name: "MySQL", level: 60, icon: "SiMysql" },
-        { name: "PHP", level: 30, icon: "FaPhp" },
+        { name: "Python", icon: "SiPython" },
+        { name: "FastAPI", icon: "SiFastapi" },
+        { name: "WebSocket", icon: "FaExchangeAlt" },
+        { name: "APIs REST", icon: "FaServer" },
+        { name: "Webhooks", icon: "FaPlug" },
       ],
     },
     {
-      category: "IA & Automação",
+      category: "database",
       items: [
-        { name: "LLMs", level: 85, icon: "FaCode" },
-        { name: "n8n", level: 80, icon: "FaCode" },
-        { name: "Deep Learning", level: 75, icon: "FaCode" },
+        { name: "PostgreSQL", icon: "SiPostgresql" },
+        { name: "MySQL", icon: "SiMysql" },
+        { name: "Supabase", icon: "SiSupabase" },
       ],
     },
     {
-      category: "Tools & Others",
+      category: "ai",
       items: [
-        { name: "Git", level: 90, icon: "FaGitAlt" },
-        { name: "Scrum", level: 90, icon: "FaProjectDiagram" },
-        { name: "Linux", level: 60, icon: "FaLinux" },
-        { name: "Bash", level: 75, icon: "FaTerminal" },
-        { name: "Google Sheets API", level: 85, icon: "FaCode" },
-        { name: "Gmail API", level: 80, icon: "FaCode" },
+        { name: "Claude Code", icon: "SiClaude" },
+        { name: "Agentic Coding", icon: "FaRobot" },
+        { name: "Context Engineering", icon: "FaLayerGroup" },
+        { name: "MCP", icon: "FaNetworkWired" },
+        { name: "Human-in-the-loop", icon: "FaUserCheck" },
+      ],
+    },
+    {
+      category: "tools",
+      items: [
+        { name: "Git", icon: "FaGitAlt" },
+        { name: "GitHub", icon: "SiGithub" },
+        { name: "Docker", icon: "SiDocker" },
+        { name: "Vercel", icon: "SiVercel" },
+        { name: "Figma", icon: "SiFigma" },
+        { name: "Pytest", icon: "SiPytest" },
+        { name: "Vitest", icon: "SiVitest" },
+        { name: "Playwright", icon: "FaTheaterMasks" },
       ],
     },
   ],
   projects: [
+    {
+      id: 8,
+      title: "Plataforma Interna de Operações — PS Engenharia",
+      description:
+        "Estudo de caso de projeto privado: ERP/CRM sob medida para uma empresa de energia solar.",
+      // Ilustração com dados fictícios (o código e as telas reais são privados)
+      image: "/images/project-ops-platform.svg",
+      technologies: [
+        "Svelte 5",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "WebSocket",
+        "Docker",
+        "Playwright",
+      ],
+      demoUrl: "",
+      codeUrl: "",
+      featured: true,
+    },
     {
       id: 7,
       title: "Morada — Catálogo de Lotes com Mapa Aéreo",
@@ -124,11 +152,11 @@ export const portfolioData = {
     },
     {
       id: 2,
-      title: "Plataforma de Avaliação UNIVASF",
+      title: "Plataforma de Pesquisa Institucional UNIVASF",
       description:
-        "Desenvolvimento do front-end da nova plataforma de avaliação institucional para substituir sistemas legados. Utilizando Engenharia de Prompt com Taskmaster para gerenciamento de tarefas e versionamento rigoroso via Git.",
+        "Concepção da nova plataforma de pesquisa institucional da CPA, que substitui sistemas legados.",
       image: "/images/project-platform.jpg",
-      technologies: ["HTML", "CSS", "JavaScript", "Git", "Scrum", "Taskmaster"],
+      technologies: ["Levantamento de requisitos", "UX/UI", "Fluxos de navegação", "Scrum"],
       demoUrl: "",
       codeUrl: "",
       featured: false,
@@ -194,7 +222,7 @@ export const portfolioData = {
     {
       institution: "Universidade Federal do Vale do São Francisco (UNIVASF)",
       course: "Bacharelado em Engenharia da Computação",
-      period: "2018 - Presente",
+      period: "Previsão de conclusão: 2027",
       description:
         "Graduação em andamento com foco em Desenvolvimento Web, Inteligência Artificial e Engenharia de Software.",
     },
@@ -229,6 +257,6 @@ export const portfolioData = {
   languages: [
     { name: "Português", level: "Nativo/C2", icon: "FaFlag" },
     { name: "Inglês", level: "Avançado/C1", icon: "FaFlag" },
-    { name: "Espanhol", level: "Básico/A2", icon: "FaFlag" },
+    { name: "Espanhol", level: "Básico", icon: "FaFlag" },
   ],
 };

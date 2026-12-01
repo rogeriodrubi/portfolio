@@ -16,8 +16,9 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null)
 
   // Mesclar projetos traduzidos com dados estáticos
-  const projects = portfolioData.projects.map((project, index) => {
-    const translatedProject = t.portfolio.projects[index] || {}
+  // A tradução é casada pelo id, então a ordem das listas pode mudar sem desalinhar.
+  const projects = portfolioData.projects.map((project) => {
+    const translatedProject = t.portfolio.projects.find((p) => p.id === project.id) || {}
     return {
       ...project,
       title: translatedProject.title || project.title,

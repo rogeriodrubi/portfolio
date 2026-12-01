@@ -10,10 +10,10 @@ export const translations = {
     },
     hero: {
       greeting: "Olá, eu sou",
-      subtitle: "Desenvolvedor Web",
-      description: "Transformo ideias em experiências digitais excepcionais",
-      usingTech: "usando",
-      andModernTech: "e tecnologias modernas",
+      subtitle: "Engenheiro de Software",
+      description:
+        "Construo sistemas de ponta a ponta, da interface ao banco de dados, com",
+      and: "e",
       viewProjects: "Ver Projetos",
       contactMe: "Entre em Contato",
       scrollDown: "Role para explorar",
@@ -24,7 +24,7 @@ export const translations = {
       description: "Descrição sobre você...",
       statsYears: "anos de experiência",
       statsProjects: "projetos",
-      statsTech: "Tecnologias",
+      statsTech: "tecnologias",
     },
     experience: {
       title: "Experiência Profissional",
@@ -32,17 +32,19 @@ export const translations = {
       position: "Cargo",
       period: "Período",
       description: "Descrição",
-      responsibilities: "Responsabilidades",
+      responsibilities: "Principais entregas",
       technologies: "Tecnologias",
+      current: "Atual",
     },
     skills: {
       title: "Habilidades",
-      subtitle: "Tecnologias e ferramentas que domino",
+      subtitle: "Stack que uso no dia a dia",
       categories: {
         frontend: "Frontend",
-        backend: "Backend & Banco de Dados",
-        ai: "IA & Automação",
-        tools: "Ferramentas & Outros",
+        backend: "Backend",
+        database: "Banco de Dados",
+        ai: "IA",
+        tools: "Ferramentas",
       },
     },
     projects: {
@@ -72,26 +74,45 @@ export const translations = {
     },
     portfolio: {
       personal: {
-        title: "Desenvolvedor Web | AI-Augmented Developer",
-        bio: "Graduando em Engenharia da Computação com foco em Desenvolvimento Web. Desenvolvo aplicações utilizando HTML, CSS, JavaScript e React, aplicando boas práticas de engenharia de software e desenvolvimento assistido por IA. Possuo experiência na automação da análise de pesquisas com n8n, reduzindo em 40% o tempo de geração de relatórios institucionais. Também atuo com Supabase e Vercel no desenvolvimento e deploy de aplicações web.",
+        title: "Engenheiro de Software",
+        bio: "Graduando em Engenharia da Computação (UNIVASF) com experiência full-stack em sistema interno em produção (TypeScript, Python/FastAPI, PostgreSQL) e 2 anos em TI institucional. Meu foco é transformar demandas de negócio em planos de execução e desenvolver com IA: uso agentes como o Claude Code com especificações claras, validação por testes e revisão de cada mudança.",
       },
       experience: [
         {
+          id: 2,
+          company: "PS Engenharia",
+          position: "Estagiário de Desenvolvimento Full-Stack",
+          period: "Setembro 2026 - Atual",
+          description:
+            "Desenvolvimento full-stack da plataforma interna (ERP/CRM) que centraliza a operação de uma empresa de energia solar: atendimento via WhatsApp, propostas, contratos, homologação, instalações e funil de vendas.",
+          responsibilities: [
+            "Desenvolvi o fluxo completo do lead em kanban, com regras próprias entre etapas do primeiro contato à instalação: geração automática de proposta, homologação de documentos e assinatura de contratos via API (ZapSign), acionando os agentes de cada etapa e integrado às APIs Omie, WhatsApp Cloud e Meta Conversions.",
+            "Refatorei o modelo de leads para que o funil comercial viva no lead, com permissões por papel e dashboards de vendas com comparação entre vendedores.",
+            "Construí do zero um chat interno em tempo real, do banco de dados à interface (WebSocket, presença, confirmação de leitura, mensagens de voz), além do mapa visual do processo de cada cliente e de tours guiados de onboarding.",
+            "Implementei a aprovação de descontos em níveis com atualização em tempo real e o módulo de homologação, com checklist documental condicional e upload de arquivos.",
+            "Desenvolvo com agentes de IA (Claude Code), traduzindo demandas da diretoria e do comercial em especificações e planos de execução, com contexto via AGENTS.md e skills, validação por testes (Pytest, Vitest, Playwright) e revisão de cada diff.",
+          ],
+        },
+        {
           id: 1,
-          company: "UNIVASF - CPA",
-          position: "Interno de TI",
+          company: "CPA - UNIVASF",
+          position: "Estagiário",
           period: "Novembro 2023 - Novembro 2025",
           description:
-            "Atuação em desenvolvimento web, automação com IA e desenvolvimento de agentes inteligentes para otimização de processos institucionais.",
+            "TI da Comissão Própria de Avaliação: pesquisa institucional, sistemas web internos e automação com IA.",
           responsibilities: [
-            "Desenvolvi fluxos de automação no n8n integrados a LLMs para análise de dados de grandes pesquisas institucionais, reduzindo o tempo de elaboração do relatório anual em 40%",
-            "Atuei no desenvolvimento do front da nova plataforma de avaliação para substituir sistemas legados, utilizando Engenharia de Prompt com Taskmaster para gerenciamento de tarefas",
-            "Implementei agentes de IA para triagem e resposta automática de e-mails, otimizando o fluxo de atendimento da secretaria ao automatizar protocolos padrões e encaminhamentos inteligentes melhorando e acelerando o suporte técnico à comunidade acadêmica",
-            "Desenvolvi e mantive sistemas web internos, garantindo alta disponibilidade e melhorias contínuas em funcionalidades acessadas por docentes e equipes técnicas",
+            "Fui referência de domínio na concepção da nova plataforma de pesquisa institucional, definindo requisitos, fluxos de navegação e interface.",
+            "Criei um pipeline de análise de dados com APIs de LLM para a pesquisa institucional (mais de 200 perguntas), reduzindo a geração do relatório de dois meses para duas semanas.",
           ],
         },
       ],
       projects: [
+        {
+          id: 8,
+          title: "Plataforma Interna de Operações — PS Engenharia",
+          description:
+            "Sistema sob medida que reúne atendimento via WhatsApp, propostas, contratos, homologação de sistemas solares e funil de vendas de uma empresa de energia. Atuo de ponta a ponta (full-stack) em Svelte, TypeScript e Python/FastAPI: redesenhei o funil comercial com kanban e dashboards por vendedor, criei um chat interno em tempo real e um fluxo de aprovação de descontos em níveis. Projeto privado; a ilustração usa dados fictícios e os detalhes técnicos ficam para a conversa.",
+        },
         {
           id: 7,
           title: "Morada — Catálogo de Lotes com Mapa Aéreo",
@@ -106,9 +127,9 @@ export const translations = {
         },
         {
           id: 2,
-          title: "Plataforma de Avaliação UNIVASF",
+          title: "Plataforma de Pesquisa Institucional UNIVASF",
           description:
-            "Desenvolvimento do front-end da nova plataforma de avaliação institucional para substituir sistemas legados. Utilizando Engenharia de Prompt com Taskmaster para gerenciamento de tarefas e versionamento rigoroso via Git.",
+            "Concepção da nova plataforma de pesquisa institucional da CPA, que substitui sistemas legados. Atuei como referência de domínio: levantamento de requisitos, fluxos de navegação e definição da interface.",
         },
         {
           id: 3,
@@ -148,10 +169,10 @@ export const translations = {
     },
     hero: {
       greeting: "Hello, I am",
-      subtitle: "Web Developer",
-      description: "I transform ideas into exceptional digital experiences",
-      usingTech: "using",
-      andModernTech: "and modern technologies",
+      subtitle: "Software Engineer",
+      description:
+        "I build systems end to end, from the interface to the database, with",
+      and: "and",
       viewProjects: "View Projects",
       contactMe: "Contact Me",
       scrollDown: "Scroll to explore",
@@ -170,17 +191,19 @@ export const translations = {
       position: "Position",
       period: "Period",
       description: "Description",
-      responsibilities: "Responsibilities",
+      responsibilities: "Key contributions",
       technologies: "Technologies",
+      current: "Current",
     },
     skills: {
       title: "Skills",
-      subtitle: "Technologies and tools I master",
+      subtitle: "The stack I use every day",
       categories: {
         frontend: "Frontend",
-        backend: "Backend & Database",
-        ai: "AI & Automation",
-        tools: "Tools & Others",
+        backend: "Backend",
+        database: "Databases",
+        ai: "AI",
+        tools: "Tools",
       },
     },
     projects: {
@@ -210,26 +233,45 @@ export const translations = {
     },
     portfolio: {
       personal: {
-        title: "Web Developer | AI-Augmented Developer",
-        bio: "Computer Engineering undergraduate focused on Web Development. Develop web applications using HTML, CSS, JavaScript, and React, applying software engineering best practices and AI-assisted development workflows. Experienced in automating survey analysis with n8n, reducing the time required to generate institutional reports by 40%. Also work with Supabase and Vercel for web application development and deployment.",
+        title: "Software Engineer",
+        bio: "Computer Engineering undergraduate (UNIVASF) with full-stack experience on an internal system in production (TypeScript, Python/FastAPI, PostgreSQL) and 2 years in institutional IT. I focus on turning business needs into execution plans and on building with AI: I work with agents like Claude Code using clear specs, test-based validation and a review of every change.",
       },
       experience: [
         {
+          id: 2,
+          company: "PS Engenharia",
+          position: "Full-Stack Development Intern",
+          period: "September 2026 - Present",
+          description:
+            "Full-stack development of the internal platform (ERP/CRM) that runs the operations of a solar energy company: WhatsApp customer service, proposals, contracts, utility approval, installations and the sales funnel.",
+          responsibilities: [
+            "Built the complete lead flow as a kanban with custom rules between stages, from first contact to installation: automatic proposal generation, document approval and contract signing via API (ZapSign), triggering each stage's agents and integrated with the Omie, WhatsApp Cloud and Meta Conversions APIs.",
+            "Refactored the lead model so the sales funnel lives on the lead, with role-based permissions and sales dashboards comparing sales reps.",
+            "Built a real-time internal chat from scratch, from the database to the interface (WebSocket, presence, read receipts, voice messages), plus a visual map of each customer's process and guided onboarding tours.",
+            "Implemented multi-level discount approval with real-time updates and the utility approval module, with a conditional document checklist and file uploads.",
+            "Develop with AI agents (Claude Code), turning requests from leadership and sales into specs and execution plans, with context via AGENTS.md and skills, test-based validation (Pytest, Vitest, Playwright) and a review of every diff.",
+          ],
+        },
+        {
           id: 1,
-          company: "UNIVASF - CPA",
-          position: "IT Intern",
+          company: "CPA - UNIVASF",
+          position: "Intern",
           period: "November 2023 - November 2025",
           description:
-            "Worked in web development, AI automation and development of intelligent agents for optimization of institutional processes.",
+            "IT for the university's Self-Assessment Committee: institutional research, internal web systems and AI automation.",
           responsibilities: [
-            "Developed n8n automation workflows integrated with LLMs for data analysis from large institutional surveys, reducing annual report preparation time by 40%",
-            "Worked on front-end development of the new evaluation platform to replace legacy systems, using Prompt Engineering with Taskmaster for task management",
-            "Implemented AI agents for email screening and automatic response, optimizing the secretariat's service flow by automating standard protocols and intelligent routing, improving and accelerating technical support to the academic community",
-            "Developed and maintained internal web systems, ensuring high availability and continuous improvements in features accessed by faculty and technical teams",
+            "Served as the domain reference in designing the new institutional research platform, defining requirements, navigation flows and the interface.",
+            "Built a data analysis pipeline with LLM APIs for the institutional survey (200+ questions), cutting report generation from two months to two weeks.",
           ],
         },
       ],
       projects: [
+        {
+          id: 8,
+          title: "Internal Operations Platform — PS Engenharia",
+          description:
+            "Custom system that brings together WhatsApp customer service, proposals, contracts, solar system utility approval and the sales funnel of an energy company. I work across the full stack with Svelte, TypeScript and Python/FastAPI: I redesigned the sales funnel with a kanban and per-rep dashboards, built a real-time internal chat and a multi-level discount approval flow. Private project; the illustration uses fictitious data, and I'm happy to go over the technical details in a conversation.",
+        },
         {
           id: 7,
           title: "Morada — Lot Catalog with Aerial Map",
@@ -244,9 +286,9 @@ export const translations = {
         },
         {
           id: 2,
-          title: "UNIVASF Evaluation Platform",
+          title: "UNIVASF Institutional Research Platform",
           description:
-            "Front-end development of the new institutional evaluation platform to replace legacy systems. Using Prompt Engineering with Taskmaster for task management and strict versioning via Git.",
+            "Design of the CPA's new institutional research platform, replacing legacy systems. I served as the domain reference: requirements gathering, navigation flows and interface definition.",
         },
         {
           id: 3,

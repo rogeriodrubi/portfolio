@@ -51,9 +51,13 @@ const About = () => {
   const [imageError, setImageError] = useState(false)
 
   const stats = [
-    { number: 2, suffix: '', label: t.about.statsYears },
-    { number: 10, suffix: '+', label: t.about.statsProjects },
-    { number: 10, suffix: '+', label: t.about.statsTech },
+    { number: 3, suffix: '+', label: t.about.statsYears },
+    { number: portfolioData.projects.length, suffix: '', label: t.about.statsProjects },
+    {
+      number: portfolioData.skills.reduce((total, c) => total + c.items.length, 0),
+      suffix: '',
+      label: t.about.statsTech,
+    },
   ]
 
   return (

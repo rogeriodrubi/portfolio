@@ -13,6 +13,7 @@ const Hero = () => {
   const heroRef = useRef(null)
   // Cursores montam a primeira tela a cada carregamento da página.
   const swarm = useCursorSwarm(heroRef)
+  const heroTech = portfolioData.personal.heroTech
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -85,9 +86,13 @@ const Hero = () => {
           data-swarm="description"
           data-swarm-label="<p>"
         >
-          {t.hero.description} {t.hero.usingTech}
-          <span className="tech-highlight"> React</span>,
-          <span className="tech-highlight"> JavaScript</span> {t.hero.andModernTech}
+          {t.hero.description}{' '}
+          {heroTech.map((tech, i) => (
+            <span key={tech}>
+              <span className="tech-highlight">{tech}</span>
+              {i < heroTech.length - 2 ? ', ' : i === heroTech.length - 2 ? ` ${t.hero.and} ` : '.'}
+            </span>
+          ))}
         </p>
 
         <div className="hero-buttons">

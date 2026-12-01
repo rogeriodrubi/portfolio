@@ -23,6 +23,12 @@ export const LanguageProvider = ({ children }) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('language', language)
     }
+    // Título da aba e lang da página acompanham o idioma escolhido
+    document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR'
+    document.title =
+      language === 'en'
+        ? 'Rogerio von Czekus | Software Engineer'
+        : 'Rogerio von Czekus | Engenheiro de Software'
   }, [language])
 
   const toggleLanguage = () => {

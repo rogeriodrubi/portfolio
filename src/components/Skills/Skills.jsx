@@ -3,30 +3,67 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
-import * as Icons from 'react-icons/fa'
-import { FaCode, FaTerminal, FaProjectDiagram } from 'react-icons/fa'
+import {
+  FaCode,
+  FaExchangeAlt,
+  FaGitAlt,
+  FaLayerGroup,
+  FaNetworkWired,
+  FaPlug,
+  FaRobot,
+  FaServer,
+  FaTheaterMasks,
+  FaUserCheck,
+} from 'react-icons/fa'
+import {
+  SiClaude,
+  SiDocker,
+  SiFastapi,
+  SiFigma,
+  SiGithub,
+  SiMysql,
+  SiPostgresql,
+  SiPytest,
+  SiPython,
+  SiReact,
+  SiSupabase,
+  SiSvelte,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVitest,
+} from 'react-icons/si'
 import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Skills.css'
 
-// Mapeamento de ícones
+// Nome usado em portfolioData.skills[].items[].icon -> componente.
+// Import nomeado: só os ícones usados entram no bundle.
 const iconMap = {
-  // Frontend
-  FaHtml5: Icons.FaHtml5,
-  FaCss3Alt: Icons.FaCss3Alt,
-  FaJs: Icons.FaJs,
-  FaReact: Icons.FaReact,
-  FaWordpress: Icons.FaWordpress,
-  // Backend & Database
-  FaPhp: Icons.FaPhp,
-  FaNode: Icons.FaNode,
-  FaPython: Icons.FaPython,
-  // Tools & Others
-  FaGitAlt: Icons.FaGitAlt,
-  FaLinux: Icons.FaLinux,
-  FaTerminal: FaTerminal,
-  FaProjectDiagram: FaProjectDiagram,
-  // Fallback para todos os outros
-  FaCode: FaCode,
+  FaExchangeAlt,
+  FaGitAlt,
+  FaLayerGroup,
+  FaNetworkWired,
+  FaPlug,
+  FaRobot,
+  FaServer,
+  FaTheaterMasks,
+  FaUserCheck,
+  SiClaude,
+  SiDocker,
+  SiFastapi,
+  SiFigma,
+  SiGithub,
+  SiMysql,
+  SiPostgresql,
+  SiPytest,
+  SiPython,
+  SiReact,
+  SiSupabase,
+  SiSvelte,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVitest,
 }
 
 // Fora de Skills para não ser recriado a cada render.
@@ -53,14 +90,6 @@ const Skills = () => {
   const ref = useRef(null)
   const swarm = useCursorSwarm(ref)
 
-  // Mapeamento de categorias
-  const categoryMap = {
-    'Frontend': t.skills.categories.frontend,
-    'Backend & Database': t.skills.categories.backend,
-    'IA & Automação': t.skills.categories.ai,
-    'Tools & Others': t.skills.categories.tools,
-  }
-
   return (
     <section id="skills" ref={ref} className="skills" {...swarm.scopeProps}>
       {swarm.overlay}
@@ -74,7 +103,7 @@ const Skills = () => {
 
         {portfolioData.skills.map((category, categoryIndex) => (
           <div key={categoryIndex} className="skills-category">
-            <h3 className="category-title" data-swarm>{categoryMap[category.category] || category.category}</h3>
+            <h3 className="category-title" data-swarm>{t.skills.categories[category.category] || category.category}</h3>
             <div className="skills-grid">
               {category.items.map((skill, index) => (
                 <SkillCard key={index} skill={skill} />
