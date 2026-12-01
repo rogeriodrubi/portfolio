@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { FaArrowRight, FaEye } from 'react-icons/fa'
 import './Projects.css'
 
@@ -25,11 +26,27 @@ const ProjectCard = ({ project, onOpenModal, labels, entering = false }) => {
   const visibleTags = pickVisibleTags(project.technologies)
   const hiddenCount = project.technologies.length - visibleTags.length
 
+  // Prévia animada (WebP) só no hover/foco: é baixada na primeira vez que o
+  // visitante pede e aparece por cima do print estático quando termina de carregar.
+  const prefersReducedMotion = useReducedMotion()
+  const canPreview = Boolean(project.preview) && !prefersReducedMotion
+  const [playing, setPlaying] = useState(false)
+  const [previewReady, setPreviewReady] = useState(false)
+  const start = () => canPreview && setPlaying(true)
+  const stop = () => {
+    setPlaying(false)
+    setPreviewReady(false)
+  }
+
   return (
     <motion.button
       type="button"
       className={`project-card${entering ? ' project-card-enter' : ''}`}
       onClick={(e) => onOpenModal(project, e.currentTarget)}
+      onMouseEnter={start}
+      onMouseLeave={stop}
+      onFocus={start}
+      onBlur={stop}
       aria-haspopup="dialog"
       data-swarm
       data-swarm-label="<card>"
@@ -41,6 +58,7 @@ const ProjectCard = ({ project, onOpenModal, labels, entering = false }) => {
             src={project.image}
             alt=""
             className="project-image"
+            loading="lazy"
             onError={(e) => {
               e.target.style.display = 'none'
               e.target.nextElementSibling.style.display = 'flex'
@@ -53,11 +71,14 @@ const ProjectCard = ({ project, onOpenModal, labels, entering = false }) => {
         >
           <FaEye className="placeholder-icon" />
         </div>
-        <div className="project-overlay" aria-hidden="true">
-          <span className="project-overlay-label">
-            <FaEye /> {labels.viewDetails}
-          </span>
-        </div>
+        {playing && (
+          <img
+            src={project.preview}
+            alt=""
+            className={`project-image project-preview${previewReady ? ' is-ready' : ''}`}
+            onLoad={() => setPreviewReady(true)}
+          />
+        )}
         {project.featured && <span className="project-featured-badge">{labels.featured}</span>}
       </div>
 

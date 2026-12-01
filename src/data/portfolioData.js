@@ -99,8 +99,9 @@ export const portfolioData = {
       id: 10,
       title: "Edifício Morada Jatobá — Fachada Noturna Interativa",
       description: "Site de venda dos apartamentos de um edifício residencial.",
-      // Ilustração genérica: as imagens reais do prédio ainda são confidenciais
-      image: "/images/project-morada-jatoba.svg",
+      // Print real do site; a prévia animada roda no hover do card e no modal
+      image: "/images/project-morada-jatoba.webp",
+      preview: "/images/project-morada-jatoba-preview.webp",
       technologies: ["Astro", "TypeScript", "Leaflet", "Cloudflare Workers", "sharp", "Playwright"],
       demoUrl: "https://edificio-morada-noturno.rogerioczekus.workers.dev/",
       codeUrl: "",
@@ -110,7 +111,8 @@ export const portfolioData = {
       id: 9,
       title: "Loteamento Massangano — Planta Interativa (UNIC)",
       description: "Planta interativa das casas à venda em um loteamento da UNIC Imobiliária.",
-      image: "/images/project-massangano.jpg",
+      image: "/images/project-massangano.webp",
+      preview: "/images/project-massangano-preview.webp",
       technologies: ["Astro", "TypeScript", "Leaflet", "Python", "PyMuPDF", "Cloudflare Workers", "Playwright"],
       demoUrl: "https://loteamento-massangano.rogerioczekus.workers.dev/",
       codeUrl: "",
@@ -121,7 +123,8 @@ export const portfolioData = {
       title: "Morada — Catálogo de Lotes com Mapa Aéreo",
       description:
         "Catálogo de três conjuntos habitacionais, no ar em produção. Cerca de 60 lotes são polígonos traçados à mão sobre ortofotos de drone: o visitante toca em um e vê preço, área e cômodos. Preço e disponibilidade vêm de uma planilha que o próprio corretor edita, lida no build e revalidada em tempo de execução — a página abre pronta mesmo sem JavaScript. Estático e mobile-first, com orçamento de JS abaixo de 60 KB gzip.",
-      image: "/images/project-morada.jpg",
+      image: "/images/project-morada.webp",
+      preview: "/images/project-morada-preview.webp",
       technologies: [
         "Astro",
         "TypeScript",

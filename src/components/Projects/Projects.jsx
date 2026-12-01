@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { translations } from '../../data/translations'
 import { portfolioData } from '../../data/portfolioData'
@@ -20,6 +20,7 @@ const Projects = () => {
   // então trocar o idioma com o modal aberto atualiza o conteúdo sozinho.
   const [selectedId, setSelectedId] = useState(null)
   const [showAll, setShowAll] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
   const toggleRef = useRef(null)
   const triggerRef = useRef(null) // card que abriu o modal, para devolver o foco
   const modalRef = useRef(null)
@@ -176,8 +177,12 @@ const Projects = () => {
 
               <div className="modal-image">
                 {selectedProject.image ? (
-                  <img 
-                    src={selectedProject.image} 
+                  <img
+                    src={
+                      selectedProject.preview && !prefersReducedMotion
+                        ? selectedProject.preview
+                        : selectedProject.image
+                    }
                     alt={selectedProject.title}
                     className="modal-project-image"
                     onError={(e) => {

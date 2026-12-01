@@ -143,7 +143,7 @@
 }
 
 .project-card:hover .project-image {
-  transform: scale(1.1);
+  transform: scale(1.04);
 }
 
 .project-image-placeholder {
@@ -161,34 +161,16 @@
   opacity: 0.5;
 }
 
-.project-overlay {
+/* Prévia animada: fica por cima do print estático e só aparece quando carregou */
+.project-preview {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: 0;
   opacity: 0;
-  transition: opacity var(--transition-normal);
+  transition: opacity 0.25s ease, transform var(--transition-normal);
 }
 
-.project-card:hover .project-overlay,
-.project-card:focus-visible .project-overlay {
+.project-preview.is-ready {
   opacity: 1;
-}
-
-.project-overlay-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  background: var(--gradient-primary);
-  color: #ffffff;
-  font-weight: 600;
 }
 
 .project-featured-badge {

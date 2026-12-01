@@ -120,7 +120,7 @@ export const translations = {
           id: 10,
           title: "Edifício Morada Jatobá — Fachada Noturna Interativa",
           description:
-            "Site de venda dos apartamentos de um edifício residencial. O prédio aparece à noite e gira ao arrastar, com os vidros de cada apartamento acesos na cor da situação (disponível, reservado ou vendido); um painel de elevador leva de andar em andar, e a planta de cada pavimento mostra onde fica cada unidade e abre a ficha com preço, área, fotos e o WhatsApp do corretor. Reaproveita o motor do Morada na mesma base de código, com correções compartilhadas entre os dois sites, e tem um teto de JavaScript conferido a cada build. Em prévia, antes do lançamento; a ilustração é genérica.",
+            "Site de venda dos apartamentos de um edifício residencial. O prédio aparece à noite e gira ao arrastar, com os vidros de cada apartamento acesos na cor da situação (disponível, reservado ou vendido); um painel de elevador leva de andar em andar, e a planta de cada pavimento mostra onde fica cada unidade e abre a ficha com preço, área, fotos e o WhatsApp do corretor. Reaproveita o motor do Morada na mesma base de código, com correções compartilhadas entre os dois sites, e tem um teto de JavaScript conferido a cada build. Em prévia, antes do lançamento.",
         },
         {
           id: 9,
@@ -288,7 +288,7 @@ export const translations = {
           id: 10,
           title: "Morada Jatobá Building — Interactive Night Facade",
           description:
-            "Sales website for the apartments of a residential building. The building is shown at night and rotates as you drag, with each apartment's windows lit in the color of its status (available, reserved or sold); an elevator panel moves floor by floor, and each floor plan shows where every unit is and opens a card with price, area, photos and the realtor's WhatsApp. It reuses the Morada engine in the same codebase, sharing fixes between both sites, with a JavaScript budget checked on every build. In preview before launch; the illustration is generic.",
+            "Sales website for the apartments of a residential building. The building is shown at night and rotates as you drag, with each apartment's windows lit in the color of its status (available, reserved or sold); an elevator panel moves floor by floor, and each floor plan shows where every unit is and opens a card with price, area, photos and the realtor's WhatsApp. It reuses the Morada engine in the same codebase, sharing fixes between both sites, with a JavaScript budget checked on every build. In preview before launch.",
         },
         {
           id: 9,
