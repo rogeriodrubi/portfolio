@@ -49,7 +49,8 @@ const ProjectCard = ({ project, onOpenModal, labels, entering = false }) => {
       onBlur={stop}
       aria-haspopup="dialog"
       data-swarm
-      data-swarm-label="<card>"
+      data-swarm-group="projects-cards"
+      data-swarm-label="<grid>"
       whileHover={{ y: -8 }}
     >
       <div className="project-image-wrapper">

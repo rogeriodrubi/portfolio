@@ -78,16 +78,16 @@ const Contact = () => {
     <section id="contact" ref={ref} className="contact" {...swarm.scopeProps}>
       {swarm.overlay}
       <div className="contact-content">
-        <h2 className="section-title" data-swarm>
+        <h2 className="section-title" data-swarm data-swarm-group="contact-head">
           {t.contact.title}
         </h2>
-        <p className="section-subtitle" data-swarm>
+        <p className="section-subtitle" data-swarm data-swarm-group="contact-head">
           {t.contact.subtitle}
         </p>
 
         <div className="contact-wrapper">
           <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group" data-swarm data-swarm-label="<input>">
+            <div className="form-group" data-swarm data-swarm-group="contact-form" data-swarm-label="<form>">
               <label htmlFor="name">{t.contact.name}</label>
               <input
                 type="text"
@@ -101,7 +101,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group" data-swarm data-swarm-label="<input>">
+            <div className="form-group" data-swarm data-swarm-group="contact-form" data-swarm-label="<form>">
               <label htmlFor="email">{t.contact.email}</label>
               <input
                 type="email"
@@ -115,7 +115,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="form-group" data-swarm data-swarm-label="<textarea>">
+            <div className="form-group" data-swarm data-swarm-group="contact-form">
               <label htmlFor="message">{t.contact.message}</label>
               <textarea
                 id="message"
@@ -145,6 +145,7 @@ const Contact = () => {
               type="submit"
               className="submit-btn"
               data-swarm
+              data-swarm-group="contact-form"
               disabled={isSubmitting}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -154,7 +155,7 @@ const Contact = () => {
           </form>
 
           <div className="contact-info">
-            <div className="info-card" data-swarm>
+            <div className="info-card" data-swarm data-swarm-group="contact-info">
               <h3>{t.contact.socialMedia}</h3>
               <div className="social-links">
                 {socialLinks.map((social, index) => (
@@ -179,6 +180,7 @@ const Contact = () => {
               download="Curriculo-Rogerio-Drubi.pdf"
               className="download-cv-btn"
               data-swarm
+              data-swarm-group="contact-info"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

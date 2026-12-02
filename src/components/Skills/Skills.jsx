@@ -61,13 +61,14 @@ const iconMap = {
 }
 
 // Fora de Skills para não ser recriado a cada render.
-const SkillCard = ({ skill }) => {
+const SkillCard = ({ skill, group }) => {
   const IconComponent = iconMap[skill.icon] || FaCode
 
   return (
     <motion.div
       className="skill-card"
       data-swarm
+      data-swarm-group={group}
       whileHover={{ scale: 1.05, y: -5 }}
     >
       <div className="skill-icon-wrapper">
@@ -88,19 +89,19 @@ const Skills = () => {
     <section id="skills" ref={ref} className="skills" {...swarm.scopeProps}>
       {swarm.overlay}
       <div className="skills-content">
-        <h2 className="section-title" data-swarm>
+        <h2 className="section-title" data-swarm data-swarm-group="skills-head">
           {t.skills.title}
         </h2>
-        <p className="section-subtitle" data-swarm>
+        <p className="section-subtitle" data-swarm data-swarm-group="skills-head">
           {t.skills.subtitle}
         </p>
 
         {portfolioData.skills.map((category, categoryIndex) => (
           <div key={categoryIndex} className="skills-category">
-            <h3 className="category-title" data-swarm>{t.skills.categories[category.category] || category.category}</h3>
+            <h3 className="category-title" data-swarm data-swarm-group={`skills-${categoryIndex}`} data-swarm-label="<section>">{t.skills.categories[category.category] || category.category}</h3>
             <div className="skills-grid">
               {category.items.map((skill, index) => (
-                <SkillCard key={index} skill={skill} />
+                <SkillCard key={index} skill={skill} group={`skills-${categoryIndex}`} />
               ))}
             </div>
           </div>

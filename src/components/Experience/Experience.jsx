@@ -8,7 +8,7 @@ import './Experience.css'
 
 const ExperienceCard = ({ experience, labels }) => (
   <article className="experience-card" data-swarm data-swarm-label="<article>">
-    <div className="experience-header" data-swarm>
+    <div className="experience-header">
       <div className="experience-icon">
         <FaBriefcase />
       </div>
@@ -19,7 +19,7 @@ const ExperienceCard = ({ experience, labels }) => (
     </div>
 
     <div className="experience-details">
-      <div className="experience-meta" data-swarm>
+      <div className="experience-meta">
         <div className="meta-item">
           <FaCalendarAlt className="meta-icon" />
           <span>{experience.period}</span>
@@ -27,7 +27,7 @@ const ExperienceCard = ({ experience, labels }) => (
         {experience.current && <span className="experience-badge">{labels.current}</span>}
       </div>
 
-      <p className="experience-description" data-swarm>
+      <p className="experience-description">
         {experience.description}
       </p>
 
@@ -36,7 +36,7 @@ const ExperienceCard = ({ experience, labels }) => (
           <h5 className="responsibilities-title">{labels.responsibilities}:</h5>
           <ul className="responsibilities-list">
             {experience.responsibilities.map((responsibility, index) => (
-              <li key={index} className="responsibility-item" data-swarm>
+              <li key={index} className="responsibility-item">
                 <span className="responsibility-bullet"></span>
                 {responsibility}
               </li>
@@ -46,7 +46,7 @@ const ExperienceCard = ({ experience, labels }) => (
       )}
 
       {experience.technologies?.length > 0 && (
-        <div className="experience-technologies" data-swarm>
+        <div className="experience-technologies">
           <h5 className="technologies-title">{labels.technologies}:</h5>
           <div className="technologies-tags">
             {experience.technologies.map((tech) => (

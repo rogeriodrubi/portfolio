@@ -33,7 +33,7 @@ const Counter = ({ end, suffix, label, start }) => {
   }, [start, end])
 
   return (
-    <div className="stat-item" data-swarm>
+    <div className="stat-item" data-swarm data-swarm-group="about-stats">
       <div className="stat-number">
         {count}{suffix}
       </div>
@@ -70,7 +70,7 @@ const About = () => {
 
         <div className="about-wrapper">
           <div className="about-text">
-            <div className="about-image-wrapper" data-swarm data-swarm-label="<img>">
+            <div className="about-image-wrapper" data-swarm data-swarm-group="about-text" data-swarm-label="<img>">
               <div className="about-image">
                 {portfolioData.personal.photo && !imageError ? (
                   <img 
@@ -87,7 +87,7 @@ const About = () => {
                 <div className="image-glow"></div>
               </div>
             </div>
-            <p className="about-description" data-swarm>
+            <p className="about-description" data-swarm data-swarm-group="about-text">
               {t.portfolio.personal.bio || t.about.description}
             </p>
           </div>

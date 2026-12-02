@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { skipAllSwarms } from './swarmControl'
+import { hasCursorSlot, onCursorSlotFree, registerCursor, skipAllSwarms } from './swarmControl'
 import './CursorSwarm.css'
 
 // Cores literais (hex) porque o fundo da caixa de seleção usa a cor + alfa.
@@ -12,8 +12,8 @@ const STAGGER_MS = 140 // intervalo entre cursores que saem juntos
 const FIRST_DELAY_MS = 150
 
 /**
- * Um cursor: voa até o canto do elemento, arrasta uma caixa de seleção
- * até o canto oposto, revela o elemento e sai da tela.
+ * Um cursor: voa até o canto da área, arrasta uma caixa de seleção
+ * até o canto oposto, revela os elementos e sai da tela.
  * As fases são declarativas para funcionar bem com o StrictMode.
  */
 const SwarmCursor = ({ job, onReveal, onDone }) => {
@@ -94,18 +94,30 @@ const edgePoint = (i, vp, salt) => {
 const byDocumentOrder = (a, b) =>
   a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 
+const isOnScreen = (el) => {
+  const r = el.getBoundingClientRect()
+  return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight
+}
+
 /**
- * Sobreposição de uma seção (containerRef). Cada elemento [data-swarm]
- * ganha um cursor quando entra na tela; quando todos foram montados,
- * chama onFinish.
+ * Sobreposição de uma seção (containerRef). Os elementos [data-swarm] são
+ * montados quando entram na tela; quando todos foram montados, chama onFinish.
+ *
+ * Elementos com o mesmo `data-swarm-group` são montados por um cursor só:
+ * quando qualquer um deles aparece, o grupo inteiro entra junto e a caixa
+ * cobre a parte dele que está na tela. No máximo 3 cursores voam ao mesmo
+ * tempo no site inteiro (ver swarmControl); o resto espera na fila.
  */
 const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
   const [jobs, setJobs] = useState([])
-  const [inFlight, setInFlight] = useState(0)
-  const inFlightRef = useRef(0)
+  const [busy, setBusy] = useState(false)
+  const flyingRef = useRef(new Set()) // cursores desta seção ainda voando
+  const queueRef = useRef([]) // grupos (listas de elementos) esperando cursor
   const nextSlotRef = useRef(0)
   const counterRef = useRef(0)
   const checkDoneRef = useRef(() => {})
+
+  const syncBusy = () => setBusy(flyingRef.current.size > 0 || queueRef.current.length > 0)
 
   useEffect(() => {
     const container = containerRef.current
@@ -114,7 +126,7 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
     // Termina quando não há cursor voando e nenhum alvo ainda escondido.
     // Consultar o DOM (em vez de contar) cobre elementos que o React troque.
     checkDoneRef.current = () => {
-      if (inFlightRef.current > 0) return
+      if (flyingRef.current.size > 0) return
       if (!container.querySelector('[data-swarm]:not([data-swarm-revealed])')) onFinish()
     }
     if (!container.querySelector('[data-swarm]')) {
@@ -122,37 +134,119 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
       return
     }
 
-    const dispatch = (els) => {
+    // Monta o cursor de um grupo. A posição é medida na saída da fila,
+    // não quando o grupo entrou nela.
+    const makeJob = (els) => {
       const box = container.getBoundingClientRect()
       // a área visível da janela, em coordenadas da seção
       const vp = { x: -box.left, y: -box.top, w: window.innerWidth, h: window.innerHeight }
+      const rs = els.map((el) => el.getBoundingClientRect())
+      const left = Math.min(...rs.map((r) => r.left))
+      const right = Math.max(...rs.map((r) => r.right))
+      // Grupo mais alto que a tela: a caixa fica só na parte visível,
+      // para o cursor não arrastar para fora da janela.
+      let top = Math.max(Math.min(...rs.map((r) => r.top)), 0)
+      let bottom = Math.min(Math.max(...rs.map((r) => r.bottom)), window.innerHeight * 0.95)
+      if (bottom - top < 24) {
+        top = Math.min(...rs.map((r) => r.top))
+        bottom = Math.max(...rs.map((r) => r.bottom))
+      }
       const now = performance.now()
-
-      const newJobs = els.map((el) => {
-        const r = el.getBoundingClientRect()
-        const slot = Math.max(now + FIRST_DELAY_MS, nextSlotRef.current)
-        nextSlotRef.current = slot + STAGGER_MS
-        const n = counterRef.current++
-        return {
-          id: n,
-          el,
-          label: el.dataset.swarmLabel || `<${el.tagName.toLowerCase()}>`,
-          rect: { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height },
-          start: edgePoint(n, vp, 0),
-          exit: edgePoint(n, vp, 2),
-          color: COLORS[n % COLORS.length],
-          delay: (slot - now) / 1000,
-        }
-      })
-      inFlightRef.current += newJobs.length
-      setInFlight(inFlightRef.current)
-      setJobs((list) => [...list, ...newJobs])
+      const slot = Math.max(now + FIRST_DELAY_MS, nextSlotRef.current)
+      nextSlotRef.current = slot + STAGGER_MS
+      const n = counterRef.current++
+      return {
+        id: n,
+        els,
+        label: els[0].dataset.swarmLabel || `<${els[0].tagName.toLowerCase()}>`,
+        rect: { x: left - box.left, y: top - box.top, w: right - left, h: bottom - top },
+        start: edgePoint(n, vp, 0),
+        exit: edgePoint(n, vp, 2),
+        color: COLORS[n % COLORS.length],
+        delay: (slot - now) / 1000,
+      }
     }
+
+    // A área do cursor (em coordenadas da seção) ainda aparece na janela?
+    const jobOnScreen = (job) => {
+      const top = container.getBoundingClientRect().top + job.rect.y
+      return top + job.rect.h > 0 && top < window.innerHeight
+    }
+
+    // Tira grupos da fila enquanto houver vaga de cursor.
+    const pump = () => {
+      const launched = []
+      while (queueRef.current.length > 0) {
+        const els = queueRef.current[0].filter((el) => el.isConnected)
+        if (els.length === 0) {
+          queueRef.current.shift() // o React tirou esses elementos da página
+          continue
+        }
+        // Saiu da tela antes de ganhar cursor (rolagem rápida): aparece direto.
+        if (!els.some(isOnScreen)) {
+          queueRef.current.shift()
+          els.forEach((el) => el.setAttribute('data-swarm-revealed', ''))
+          continue
+        }
+        if (!hasCursorSlot()) break
+        queueRef.current.shift()
+        const job = makeJob(els)
+        job.release = registerCursor(() => jobOnScreen(job))
+        flyingRef.current.add(job)
+        launched.push(job)
+      }
+      if (launched.length > 0) setJobs((list) => [...list, ...launched])
+      syncBusy()
+      checkDoneRef.current()
+    }
+    const offSlotFree = onCursorSlotFree(pump)
+
+    // Rolar pode tirar cursores de outras seções da tela e abrir vaga.
+    let scrollFrame = 0
+    const onScroll = () => {
+      if (scrollFrame || queueRef.current.length === 0) return
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0
+        pump()
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     let cancelled = false
     let observer
     let mutations
     const tracked = new WeakSet()
+    const queued = new WeakSet()
+
+    // Agrupa os elementos que acabaram de aparecer. Um membro de grupo puxa
+    // todos os outros membros ainda escondidos do mesmo grupo.
+    const enqueue = (visible) => {
+      const groups = new Map()
+      visible.sort(byDocumentOrder).forEach((el) => {
+        if (queued.has(el)) return
+        const key = el.dataset.swarmGroup
+        if (!key) {
+          queued.add(el)
+          groups.set(el, [el])
+          return
+        }
+        const members = [...container.querySelectorAll('[data-swarm-group]')].filter(
+          (m) =>
+            m.dataset.swarmGroup === key &&
+            !queued.has(m) &&
+            !m.hasAttribute('data-swarm-revealed')
+        )
+        members.forEach((m) => {
+          queued.add(m)
+          observer.unobserve(m)
+        })
+        groups.set(key, [...(groups.get(key) || []), ...members])
+      })
+      if (groups.size === 0) return
+      queueRef.current.push(...groups.values())
+      pump()
+    }
+
     const observeNewTargets = () => {
       container.querySelectorAll('[data-swarm]:not([data-swarm-revealed])').forEach((el) => {
         if (tracked.has(el)) return
@@ -169,7 +263,7 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
           const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target)
           if (visible.length === 0) return
           visible.forEach((el) => observer.unobserve(el))
-          dispatch(visible.sort(byDocumentOrder))
+          enqueue(visible)
         },
         { rootMargin: '0px 0px -10% 0px', threshold: 0.15 }
       )
@@ -181,10 +275,25 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
 
     return () => {
       cancelled = true
+      offSlotFree()
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(scrollFrame)
       observer?.disconnect()
       mutations?.disconnect()
     }
   }, [containerRef, onFinish])
+
+  // Ao desmontar (fim da seção ou "pular"), devolve as vagas dos cursores
+  // que ainda voavam, para as outras seções não ficarem esperando.
+  useEffect(() => {
+    const flying = flyingRef.current
+    return () => {
+      queueRef.current = []
+      const jobs = [...flying]
+      flying.clear()
+      jobs.forEach((job) => job.release())
+    }
+  }, [])
 
   // Esc pula tudo; mudar a largura também (as posições ficariam erradas).
   // Só a largura: no celular a barra de endereço muda a altura ao rolar.
@@ -200,12 +309,14 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
     }
   }, [])
 
-  const handleReveal = (job) => job.el.setAttribute('data-swarm-revealed', '')
+  const handleReveal = (job) => job.els.forEach((el) => el.setAttribute('data-swarm-revealed', ''))
 
-  const handleDone = () => {
-    inFlightRef.current -= 1
-    setInFlight(inFlightRef.current)
+  const handleDone = (job) => {
+    flyingRef.current.delete(job)
+    syncBusy()
     checkDoneRef.current()
+    // Libera a vaga: esta e as outras seções puxam o próximo da fila.
+    job.release()
   }
 
   return (
@@ -215,7 +326,7 @@ const CursorSwarm = ({ containerRef, onFinish, skipLabel }) => {
           <SwarmCursor key={job.id} job={job} onReveal={handleReveal} onDone={handleDone} />
         ))}
       </div>
-      {inFlight > 0 && (
+      {busy && (
         <motion.button
           type="button"
           className="swarm-skip"

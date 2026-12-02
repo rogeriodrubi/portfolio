@@ -58,13 +58,15 @@ const Hero = () => {
           <span
             className="hero-greeting"
             data-swarm="greeting"
-            data-swarm-label="<span>"
+            data-swarm-group="hero-title"
+            data-swarm-label="<h1>"
           >
             {t.hero.greeting}
           </span>
           <span
             className="hero-name"
             data-swarm="name"
+            data-swarm-group="hero-title"
             data-swarm-label="<h1>"
           >
             <span className="name-highlight">{portfolioData.personal.name}</span>
@@ -74,6 +76,7 @@ const Hero = () => {
         <div
           className="hero-subtitle-wrapper"
           data-swarm="subtitle"
+          data-swarm-group="hero-text"
           data-swarm-label="<p>"
         >
           <p className="hero-subtitle">
@@ -84,6 +87,7 @@ const Hero = () => {
         <p
           className="hero-description"
           data-swarm="description"
+          data-swarm-group="hero-text"
           data-swarm-label="<p>"
         >
           {t.hero.description}{' '}
@@ -100,6 +104,7 @@ const Hero = () => {
           href="#projects"
           className="btn btn-primary"
           data-swarm="primary"
+          data-swarm-group="hero-actions"
           data-swarm-label="<a>"
           onClick={(e) => {
             e.preventDefault()
@@ -124,6 +129,7 @@ const Hero = () => {
           href="#contact"
           className="btn btn-secondary"
           data-swarm="secondary"
+          data-swarm-group="hero-actions"
           data-swarm-label="<a>"
           onClick={(e) => {
             e.preventDefault()
@@ -141,6 +147,7 @@ const Hero = () => {
         <div
           className="hero-scroll-wrapper"
           data-swarm="scroll"
+          data-swarm-group="hero-actions"
           data-swarm-label="scroll"
         >
           <motion.div

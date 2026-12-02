@@ -114,10 +114,10 @@ const Projects = () => {
     <section id="projects" ref={ref} className="projects" {...swarm.scopeProps}>
       {swarm.overlay}
       <div className="projects-content">
-        <h2 className="section-title" data-swarm>
+        <h2 className="section-title" data-swarm data-swarm-group="projects-head">
           {t.projects.title}
         </h2>
-        <p className="section-subtitle" data-swarm>
+        <p className="section-subtitle" data-swarm data-swarm-group="projects-head">
           {t.projects.subtitle}
         </p>
 
