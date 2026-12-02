@@ -4,7 +4,7 @@ export const portfolioData = {
     name: "Rogerio von Czekus Drubi",
     title: "Engenheiro de Software",
     // Tecnologias destacadas na frase do topo (Hero)
-    heroTech: ["TypeScript", "React", "Svelte", "Python"],
+    heroTech: ["TypeScript", "React", "Python"],
     photo: "/images/profile.jpg",
     email: "rogerioczekus@gmail.com",
     phone: "+55 (74) 98855-6918",
@@ -48,7 +48,6 @@ export const portfolioData = {
       items: [
         { name: "TypeScript", icon: "SiTypescript" },
         { name: "React", icon: "SiReact" },
-        { name: "Svelte", icon: "SiSvelte" },
         { name: "Tailwind CSS", icon: "SiTailwindcss" },
       ],
     },
@@ -88,8 +87,6 @@ export const portfolioData = {
         { name: "Docker", icon: "SiDocker" },
         { name: "Vercel", icon: "SiVercel" },
         { name: "Figma", icon: "SiFigma" },
-        { name: "Pytest", icon: "SiPytest" },
-        { name: "Vitest", icon: "SiVitest" },
         { name: "Playwright", icon: "FaTheaterMasks" },
       ],
     },

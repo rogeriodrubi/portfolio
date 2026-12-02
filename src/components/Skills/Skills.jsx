@@ -23,15 +23,12 @@ import {
   SiGithub,
   SiMysql,
   SiPostgresql,
-  SiPytest,
   SiPython,
   SiReact,
   SiSupabase,
-  SiSvelte,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
-  SiVitest,
 } from 'react-icons/si'
 import { useCursorSwarm } from '../CursorSwarm/useCursorSwarm'
 import './Skills.css'
@@ -55,15 +52,12 @@ const iconMap = {
   SiGithub,
   SiMysql,
   SiPostgresql,
-  SiPytest,
   SiPython,
   SiReact,
   SiSupabase,
-  SiSvelte,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
-  SiVitest,
 }
 
 // Fora de Skills para não ser recriado a cada render.
